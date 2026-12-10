@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mehrshad Hamavandy — Full-Stack Developer & Founder, OmniLertLab</title>
+<meta name="description" content="Mehrshad Hamavandy — Full-Stack Developer & Cisco Wireless and Security Specialist, Founder at OmniLertLab, London. Developer APIs, MCP servers, and game-server software.">
+<meta property="og:title" content="Mehrshad Hamavandy — Full-Stack Developer & Founder, OmniLertLab">
+<meta property="og:description" content="Building fast developer APIs, MCP trust infrastructure, and game-server software from London.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mehrshad.cv/">
+<meta property="og:image" content="https://mehrshad.cv/assets/photo.jpg">
+<link rel="icon" type="image/png" href="/assets/shield.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Mehrshad Hamavandy","jobTitle":"Full-Stack Developer & Founder at OmniLertLab","url":"https://mehrshad.cv/","address":{"@type":"PostalAddress","addressLocality":"London","addressCountry":"GB"},"sameAs":["https://www.linkedin.com/in/mehrshud/","https://github.com/omnilertlab","https://omnilert.tech"],"worksFor":{"@type":"Organization","name":"OmniLertLab","url":"https://omnilert.tech"}}
+</script>
+<style>
+:root{--bg:#0B0D12;--surface:#12151C;--surface2:#1A1F29;--line:rgba(255,255,255,.08);--text:#F4F6F8;--muted:#9AA3B2;--emerald:#10B981;--emerald2:#34D399;--glow:rgba(16,185,129,.35)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+::selection{background:var(--emerald);color:#04120c}
+a{color:inherit;text-decoration:none}
+#bg3d{position:fixed;inset:0;z-index:0;pointer-events:none}
+#bg3d canvas{display:block}
+.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E")}
+.glow-orb{position:fixed;border-radius:50%;filter:blur(90px);z-index:0;pointer-events:none}
+.orb1{width:520px;height:520px;background:rgba(16,185,129,.14);top:-120px;right:-100px}
+.orb2{width:420px;height:420px;background:rgba(52,211,153,.08);bottom:10%;left:-160px}
+.cursor-glow{position:fixed;width:340px;height:340px;border-radius:50%;pointer-events:none;z-index:2;background:radial-gradient(circle,rgba(16,185,129,.12),transparent 65%);transform:translate(-50%,-50%);transition:opacity .3s}
+header{position:fixed;top:0;left:0;right:0;z-index:50;backdrop-filter:blur(14px);background:rgba(11,13,18,.65);border-bottom:1px solid var(--line)}
+.nav{max-width:1180px;margin:0 auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px;font-family:'Space Grotesk',sans-serif;font-weight:700;letter-spacing:.02em}
+.brand img{width:34px;height:34px;border-radius:9px}
+.brand small{display:block;font-family:'JetBrains Mono',monospace;font-weight:400;font-size:11px;color:var(--muted);letter-spacing:.08em}
+.nav-links{display:flex;gap:28px;font-size:14px;color:var(--muted)}
+.nav-links a:hover{color:var(--text)}
+.nav-cta{font-family:'JetBrains Mono',monospace;font-size:12px;border:1px solid var(--emerald);color:var(--emerald2);padding:9px 16px;border-radius:99px;transition:.25s}
+.nav-cta:hover{background:var(--emerald);color:#04120c}
+main{position:relative;z-index:3}
+section{max-width:1180px;margin:0 auto;padding:0 24px}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding-top:120px;padding-bottom:60px;position:relative}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--emerald2);display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:36px;height:1px;background:var(--emerald)}
+.hero h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(52px,9vw,108px);line-height:.95;letter-spacing:-.03em;margin:26px 0 8px;font-weight:700}
+.hero h1 .stroke{color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.75)}
+.hero h1 .em{color:var(--emerald2);text-shadow:0 0 44px var(--glow)}
+.hero-sub{font-size:clamp(18px,2.4vw,24px);color:var(--muted);max-width:640px;line-height:1.55;margin-top:18px}
+.hero-sub b{color:var(--text);font-weight:600}
+.hero-actions{display:flex;gap:14px;margin-top:36px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:15px 26px;border-radius:99px;font-weight:600;font-size:15px;transition:.25s;border:1px solid transparent}
+.btn-primary{background:var(--emerald);color:#04120c;box-shadow:0 8px 32px var(--glow)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 44px var(--glow)}
+.btn-ghost{border-color:var(--line);color:var(--text);background:rgba(255,255,255,.03)}
+.btn-ghost:hover{border-color:var(--emerald);color:var(--emerald2)}
+.hero-meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:44px}
+.pill{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:8px 14px;background:rgba(18,21,28,.7)}
+.pill b{color:var(--emerald2)}
+.scroll-hint{position:absolute;bottom:28px;left:24px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.2em;color:var(--muted);display:flex;align-items:center;gap:10px}
+.scroll-hint span{display:block;width:1px;height:44px;background:linear-gradient(var(--emerald),transparent);animation:drip 1.8s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}55%{transform:scaleY(1);transform-origin:top}56%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.section{padding:110px 0 30px}
+.section-head{display:flex;align-items:baseline;gap:16px;margin-bottom:14px}
+.section-num{font-family:'JetBrains Mono',monospace;color:var(--emerald2);font-size:13px}
+.section-head h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(32px,5vw,48px);letter-spacing:-.02em}
+.section-desc{color:var(--muted);max-width:640px;line-height:1.65;margin-bottom:44px}
+.about-grid{display:grid;grid-template-columns:340px 1fr;gap:56px;align-items:start}
+.photo-wrap{position:relative}
+.photo-wrap img{width:100%;aspect-ratio:1;border-radius:24px;object-fit:cover;border:1px solid var(--line);filter:saturate(.92)}
+.photo-wrap::after{content:"";position:absolute;inset:0;border-radius:24px;background:linear-gradient(180deg,transparent 55%,rgba(11,13,18,.75));}
+.photo-tag{position:absolute;left:18px;bottom:18px;z-index:2;font-family:'JetBrains Mono',monospace;font-size:12px;background:rgba(11,13,18,.85);border:1px solid var(--line);padding:9px 13px;border-radius:12px}
+.photo-tag b{color:var(--emerald2)}
+.about-text p{color:#C6CDD8;line-height:1.75;font-size:17px;margin-bottom:18px}
+.about-text p b{color:var(--text)}
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
+.stat{border:1px solid var(--line);background:var(--surface);border-radius:18px;padding:22px}
+.stat strong{font-family:'Space Grotesk',sans-serif;font-size:32px;display:block}
+.stat span{color:var(--muted);font-size:13px;line-height:1.5;display:block;margin-top:6px}
+.timeline{position:relative;padding-left:28px;border-left:1px solid var(--line)}
+.tl-item{position:relative;padding-bottom:44px}
+.tl-item::before{content:"";position:absolute;left:-33px;top:6px;width:9px;height:9px;border-radius:50%;background:var(--emerald);box-shadow:0 0 0 5px rgba(16,185,129,.18)}
+.tl-item h3{font-family:'Space Grotesk',sans-serif;font-size:21px}
+.tl-item h3 span{color:var(--emerald2)}
+.tl-date{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);margin:6px 0 10px;letter-spacing:.06em}
+.tl-item p{color:var(--muted);line-height:1.65;max-width:720px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{border:1px solid var(--line);background:linear-gradient(160deg,var(--surface),#0d1017);border-radius:22px;padding:28px;transition:transform .3s,border-color .3s;transform-style:preserve-3d;will-change:transform}
+.card:hover{border-color:rgba(16,185,129,.55);transform:translateY(-5px)}
+.card .icon{font-size:26px;margin-bottom:16px}
+.card h3{font-family:'Space Grotesk',sans-serif;font-size:20px;margin-bottom:8px}
+.card p{color:var(--muted);font-size:14.5px;line-height:1.65;margin-bottom:18px}
+.tag-row{display:flex;gap:8px;flex-wrap:wrap}
+.tag{font-family:'JetBrains Mono',monospace;font-size:11px;border:1px solid var(--line);border-radius:99px;padding:5px 10px;color:var(--muted)}
+.tag.hot{color:var(--emerald2);border-color:rgba(16,185,129,.4)}
+.card a.link{color:var(--emerald2);font-size:13.5px;font-weight:600}
+.skills-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.skill{border:1px solid var(--line);background:var(--surface);border-radius:18px;padding:22px}
+.skill h4{font-family:'Space Grotesk',sans-serif;font-size:16px;margin-bottom:10px}
+.skill .bar{height:6px;border-radius:99px;background:var(--surface2);overflow:hidden}
+.skill .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--emerald),var(--emerald2));border-radius:99px}
+.skill p{color:var(--muted);font-size:13px;margin-top:12px;line-height:1.55}
+.marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0;margin:70px 0 0;white-space:nowrap}
+.marquee span{font-family:'Space Grotesk',sans-serif;font-size:20px;color:var(--muted);display:inline-block;padding-right:48px;animation:scroll 26s linear infinite}
+.marquee b{color:var(--emerald2)}
+@keyframes scroll{to{transform:translateX(-50%)}}
+.contact-box{border:1px solid rgba(16,185,129,.35);background:radial-gradient(600px 300px at 20% 0%,rgba(16,185,129,.16),transparent),var(--surface);border-radius:28px;padding:56px 48px;text-align:center}
+.contact-box h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(30px,5vw,46px);letter-spacing:-.02em;line-height:1.1}
+.contact-box p{color:var(--muted);margin:16px auto 30px;max-width:520px;line-height:1.65}
+.contact-links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+footer{border-top:1px solid var(--line);padding:34px 0 44px;margin-top:90px}
+.foot{max-width:1180px;margin:0 auto;padding:0 24px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:13px}
+.foot a:hover{color:var(--text)}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:900px){.about-grid{grid-template-columns:1fr;gap:32px}.cards{grid-template-columns:1fr 1fr}.skills-grid{grid-template-columns:1fr 1fr}.nav-links{display:none}}
+@media(max-width:600px){.cards{grid-template-columns:1fr}.skills-grid{grid-template-columns:1fr}.stat-row{grid-template-columns:1fr}.contact-box{padding:40px 22px}.hero{padding-top:110px}}
+</style>
+</head>
+<body>
+<div id="bg3d"></div>
+<div class="grain"></div>
+<div class="glow-orb orb1"></div>
+<div class="glow-orb orb2"></div>
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<header>
+  <nav class="nav">
+    <a class="brand" href="#top"><img src="/assets/shield.png" alt="OmniLertLab shield"><span>MEHRSHAD HAMAVANDY<small>FOUNDER · OMNILERTLAB</small></span></a>
+    <div class="nav-links">
+      <a href="#about">About</a><a href="#experience">Experience</a><a href="#work">Work</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+    </div>
+    <a class="nav-cta" href="https://www.linkedin.com/in/mehrshud/" target="_blank" rel="noopener">LinkedIn ↗</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <p class="eyebrow">London · Full-Stack · Cisco Wireless &amp; Security</p>
+    <h1>Mehrshad<br><span class="stroke">Hamavandy</span><br><span class="em">Builds things<br>that ship.</span></h1>
+    <p class="hero-sub">Full-Stack Developer &amp; Cisco Wireless and Security Specialist. <b>Founder at OmniLertLab</b> — fast developer APIs, MCP trust infrastructure, and game-server software, built autonomously and sold worldwide.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#work">See the work ↓</a>
+      <a class="btn btn-ghost" href="mailto:hi@omnilert.tech">hi@omnilert.tech</a>
+      <a class="btn btn-ghost" href="https://github.com/omnilertlab" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+    <div class="hero-meta">
+      <span class="pill"><b>●</b> OmniLertLab — Founder, Sep 2026 →</span>
+      <span class="pill">London, United Kingdom</span>
+      <span class="pill">12 certifications</span>
+      <span class="pill">omnilert.tech</span>
+    </div>
+    <div class="scroll-hint"><span></span>SCROLL</div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="reveal">
+      <div class="section-head"><span class="section-num">01 /</span><h2>About</h2></div>
+      <p class="section-desc">Engineer, founder, and builder — from enterprise wireless networks to autonomous software studios.</p>
+    </div>
+    <div class="about-grid reveal">
+      <div class="photo-wrap">
+        <img src="/assets/photo.jpg" alt="Mehrshad Hamavandy">
+        <div class="photo-tag"><b>● London, UK</b> · Greater London</div>
+      </div>
+      <div class="about-text">
+        <p>I'm Mehrshad Hamavandy, a <b>Full-Stack Developer and Cisco Wireless &amp; Security Specialist</b> based in London. I spent years running networks and building for the web — as CEO of AvidaCo, a web developer at Envato, IT support at Snappfood, and an instructor at FaraDars — before founding <b>OmniLertLab</b> in September 2026.</p>
+        <p>OmniLertLab is my autonomous intelligence studio: <b>fast developer APIs, remote MCP servers, Apify data Actors, and Minecraft / FiveM game-server software</b> — designed, built, and operated with AI agents, and sold on open marketplaces. No hype, no vapourware: live products, live checkouts, real numbers.</p>
+        <p>What I care about: systems that are <b>fast, verifiable, and compounding</b> — infrastructure you can measure, software that pays for itself, and work that ships.</p>
+        <div class="stat-row">
+          <div class="stat"><strong>10+ yrs</strong><span>Building for the web &amp; networks, 2015 → today</span></div>
+          <div class="stat"><strong>9</strong><span>Live Apify Actors in production</span></div>
+          <div class="stat"><strong>51</strong><span>MCP servers verified in the Trust Ledger</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="experience">
+    <div class="reveal">
+      <div class="section-head"><span class="section-num">02 /</span><h2>Experience</h2></div>
+      <p class="section-desc">A decade across startups, marketplaces, and infrastructure — now building my own studio.</p>
+    </div>
+    <div class="timeline reveal">
+      <div class="tl-item"><h3>Founder — <span>OmniLertLab</span></h3><div class="tl-date">SEP 2026 — PRESENT · GREATER LONDON</div><p>Developer APIs, remote MCP servers, Apify Actors, and Minecraft / FiveM game-server software. Building an autonomous software studio — Edge APIs, MCP Trust Ledger, game studio, and Whop apps.</p></div>
+      <div class="tl-item"><h3>Chief Executive Officer — <span>AvidaCo</span></h3><div class="tl-date">FEB 2020 — JUL 2026</div><p>Led the company for over six years, across web development and technology services.</p></div>
+      <div class="tl-item"><h3>Web Developer — <span>Envato</span></h3><div class="tl-date">MAY 2019 — JUL 2025</div><p>Web development on the Envato marketplace — building themes, templates, and web products for a global audience.</p></div>
+      <div class="tl-item"><h3>IT Support — <span>Snappfood</span></h3><div class="tl-date">FEB 2018 — JAN 2019</div><p>IT support in a fast-moving food-delivery operation.</p></div>
+      <div class="tl-item"><h3>Instructor — <span>FaraDars</span></h3><div class="tl-date">APR 2015 — SEP 2018</div><p>Teaching — sharing practical technical knowledge with students across Iran's largest online learning platform.</p></div>
+    </div>
+  </section>
+
+  <section class="section" id="work">
+    <div class="reveal">
+      <div class="section-head"><span class="section-num">03 /</span><h2>Selected work</h2></div>
+      <p class="section-desc">Live products from OmniLertLab — each one deployed, documented, and selling (or on its way there).</p>
+    </div>
+    <div class="cards reveal">
+      <article class="card" data-tilt><div class="icon">⚡</div><h3>Edge API &amp; MCP Factory</h3><p>Fast developer APIs on Cloudflare Workers — compliance / sanctions, VAT &amp; IBAN, email &amp; domain trust, webpage-to-Markdown. Sold via RapidAPI and Polar.</p><div class="tag-row"><span class="tag hot">Cloudflare Workers</span><span class="tag">x402 · USDC</span><span class="tag">MCP</span></div><br><a class="link" href="https://api.omnilert.tech" target="_blank" rel="noopener">api.omnilert.tech ↗</a></article>
+      <article class="card" data-tilt><div class="icon">🛡️</div><h3>MCP Trust Ledger &amp; mcp-lock</h3><p>Public trust directory for MCP servers — live conformance and schema-drift badges, 51 verified servers, 720 tools pinned. CLI published on npm.</p><div class="tag-row"><span class="tag hot">npm · mcp-lock</span><span class="tag">Trust badges</span><span class="tag">Cloudflare</span></div><br><a class="link" href="https://github.com/omnilertlab/mcp-lock" target="_blank" rel="noopener">github.com/omnilertlab/mcp-lock ↗</a></article>
+      <article class="card" data-tilt><div class="icon">🎮</div><h3>Game-Server Studio</h3><p>Minecraft Paper / Folia plugins and FiveM tooling — FoliaShop Pro, FoliaShop Lite, QBX Toolkit. Live Polar checkouts and storefronts.</p><div class="tag-row"><span class="tag hot">Paper · Folia</span><span class="tag">FiveM · QBX</span><span class="tag">Polar</span></div><br><a class="link" href="https://games.omnilert.tech" target="_blank" rel="noopener">games.omnilert.tech ↗</a></article>
+      <article class="card" data-tilt><div class="icon">🧪</div><h3>SplitCraft for Framer</h3><p>Zero-flicker, cookie-free native A/B testing, conversion funnels, and UTM personalisation for Framer. One-time licences via Polar.</p><div class="tag-row"><span class="tag hot">Framer Plugin</span><span class="tag">A/B Testing</span><span class="tag">CRO</span></div><br><a class="link" href="https://github.com/omnilertlab/framer-splitcraft" target="_blank" rel="noopener">framer-splitcraft ↗</a></article>
+      <article class="card" data-tilt><div class="icon">🇪🇺</div><h3>Camber — EU Compliance</h3><p>Continuous technical-baseline monitoring for the EAA, CRA, and EU AI Act — WCAG scans, exploited-vulnerability watch, AI-disclosure detection.</p><div class="tag-row"><span class="tag hot">EAA · CRA · AI Act</span><span class="tag">WCAG 2.2 AA</span><span class="tag">Postmark</span></div><br><a class="link" href="https://camber.omnilert.tech" target="_blank" rel="noopener">camber.omnilert.tech ↗</a></article>
+      <article class="card" data-tilt><div class="icon">💳</div><h3>PulseKeep &amp; ChargeShield</h3><p>Whop apps for member activation, verified wins, and revenue-at-risk / 3DS rescue — plus a storefront of dispute frameworks and legal packs.</p><div class="tag-row"><span class="tag hot">Whop</span><span class="tag">Cloudflare D1</span><span class="tag">Payments</span></div><br><a class="link" href="https://whop.com/omnilert-lab/" target="_blank" rel="noopener">whop.com/omnilert-lab ↗</a></article>
+    </div>
+  </section>
+
+  <div class="marquee"><span><b>Full-Stack Development</b> ✦ Cisco Wireless ✦ JavaScript ✦ Cloudflare Workers ✦ MCP Servers ✦ APIs ✦ Game-Server Software ✦ <b>Full-Stack Development</b> ✦ Cisco Wireless ✦ JavaScript ✦ Cloudflare Workers ✦ MCP Servers ✦ APIs ✦ Game-Server Software ✦ </span></div>
+
+  <section class="section" id="skills">
+    <div class="reveal">
+      <div class="section-head"><span class="section-num">04 /</span><h2>Skills</h2></div>
+      <p class="section-desc">Top skills from my LinkedIn profile — backed by 12 certifications, including CCNA / CCNP-level Cisco wireless and security work.</p>
+    </div>
+    <div class="skills-grid reveal">
+      <div class="skill"><h4>Full-Stack Development</h4><div class="bar"><i style="width:94%"></i></div><p>End-to-end web products — Next.js, APIs, workers, storefronts, and checkouts.</p></div>
+      <div class="skill"><h4>Cisco Wireless &amp; Security</h4><div class="bar"><i style="width:92%"></i></div><p>Enterprise wireless design, security, CCNA / CCNP-level networking.</p></div>
+      <div class="skill"><h4>JavaScript / TypeScript</h4><div class="bar"><i style="width:90%"></i></div><p>The language of everything I ship — front-end, APIs, workers, and plugins.</p></div>
+      <div class="skill"><h4>Cloudflare &amp; Edge</h4><div class="bar"><i style="width:88%"></i></div><p>Workers, D1, R2, and edge APIs running at $0 on the free tier.</p></div>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="contact-box reveal">
+      <p class="eyebrow" style="justify-content:center">05 / Contact</p>
+      <h2>Let's build something<br>that ships.</h2>
+      <p>Available for collaborations, freelance builds, and partnerships through OmniLertLab. The fastest way to reach me is email — or find me on GitHub and LinkedIn.</p>
+      <div class="contact-links">
+        <a class="btn btn-primary" href="mailto:hi@omnilert.tech">hi@omnilert.tech</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/mehrshud/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="btn btn-ghost" href="https://github.com/omnilertlab" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="btn btn-ghost" href="https://omnilert.tech" target="_blank" rel="noopener">omnilert.tech ↗</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot">
+    <span>© 2026 Mehrshad Hamavandy — London, United Kingdom</span>
+    <span>Founder, <a href="https://omnilert.tech" target="_blank" rel="noopener">OmniLertLab</a></span>
+    <span><a href="https://www.linkedin.com/in/mehrshud/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/omnilertlab" target="_blank" rel="noopener">GitHub</a> · <a href="mailto:hi@omnilert.tech">hi@omnilert.tech</a></span>
+  </div>
+</footer>
+
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+const container = document.getElementById('bg3d');
+try {
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(60, innerWidth/innerHeight, 0.1, 100);
+  camera.position.z = 9;
+  const renderer = new THREE.WebGLRenderer({antialias:true, alpha:true});
+  renderer.setSize(innerWidth, innerHeight);
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  container.appendChild(renderer.domElement);
+  // Core: wireframe icosahedron + inner solid
+  const geo = new THREE.IcosahedronGeometry(2.6, 1);
+  const wire = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({color:0x10b981, wireframe:true, transparent:true, opacity:0.55}));
+  const core = new THREE.Mesh(new THREE.IcosahedronGeometry(1.7, 0), new THREE.MeshStandardMaterial({color:0x0d2b1f, metalness:.7, roughness:.25, flatShading:true}));
+  const group = new THREE.Group(); group.add(wire, core); group.position.set(3.4, 0.4, 0); scene.add(group);
+  // Rings
+  const ringMat = new THREE.MeshBasicMaterial({color:0x34d399, transparent:true, opacity:.28});
+  const ring1 = new THREE.Mesh(new THREE.TorusGeometry(3.6, .012, 8, 120), ringMat);
+  ring1.rotation.x = Math.PI/2.4; group.add(ring1);
+  const ring2 = new THREE.Mesh(new THREE.TorusGeometry(4.3, .008, 8, 120), new THREE.MeshBasicMaterial({color:0xffffff, transparent:true, opacity:.14}));
+  ring2.rotation.x = Math.PI/1.8; ring2.rotation.y = .5; group.add(ring2);
+  // Particles
+  const N = 900, pos = new Float32Array(N*3);
+  for (let i=0;i<N*3;i++) pos[i] = (Math.random()-.5)*26;
+  const pGeo = new THREE.BufferGeometry(); pGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  const pts = new THREE.Points(pGeo, new THREE.PointsMaterial({color:0x34d399, size:.045, transparent:true, opacity:.65}));
+  scene.add(pts);
+  scene.add(new THREE.AmbientLight(0xffffff, .7));
+  const light = new THREE.DirectionalLight(0x34d399, 2); light.position.set(5,5,5); scene.add(light);
+  const light2 = new THREE.PointLight(0x10b981, 30, 20); light2.position.set(-4,-2,3); scene.add(light2);
+  let mx=0, my=0;
+  addEventListener('pointermove', e=>{ mx=(e.clientX/innerWidth-.5); my=(e.clientY/innerHeight-.5); });
+  const clock = new THREE.Clock();
+  function tick(){
+    const t = clock.getElapsedTime();
+    wire.rotation.y = t*.18; wire.rotation.x = t*.1;
+    core.rotation.y = -t*.22; core.rotation.x = t*.12;
+    ring1.rotation.z = t*.15; ring2.rotation.z = -t*.1;
+    pts.rotation.y = t*.02;
+    group.position.y = .4 + Math.sin(t*.7)*.22;
+    group.rotation.y += (mx*.6 - group.rotation.y)*.04;
+    group.rotation.x += (my*.4 - group.rotation.x)*.04;
+    camera.position.x += (mx*.8 - camera.position.x)*.03;
+    camera.position.y += (-my*.5 - camera.position.y)*.03;
+    camera.lookAt(1.2, 0, 0);
+    renderer.render(scene, camera);
+    requestAnimationFrame(tick);
+  }
+  tick();
+  addEventListener('resize', ()=>{ camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
+  if (innerWidth < 900) { group.position.x = 0; group.position.z = -2; camera.position.z = 11; }
+} catch(e) { container.style.background = 'radial-gradient(600px 400px at 75% 30%, rgba(16,185,129,.18), transparent)'; }
+</script>
+<script>
+// Reveal on scroll
+const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }), {threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+// Cursor glow
+const glow = document.getElementById('cursorGlow');
+addEventListener('pointermove', e=>{ glow.style.left=e.clientX+'px'; glow.style.top=e.clientY+'px'; });
+// 3D tilt cards
+document.querySelectorAll('[data-tilt]').forEach(card=>{
+  card.addEventListener('pointermove', e=>{
+    const r = card.getBoundingClientRect();
+    const x = (e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+    card.style.transform = `perspective(900px) rotateY(${x*7}deg) rotateX(${-y*7}deg) translateY(-5px)`;
+  });
+  card.addEventListener('pointerleave', ()=>{ card.style.transform=''; });
+});
+</script>
+</body>
+</html>
