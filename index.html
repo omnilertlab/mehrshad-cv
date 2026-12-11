@@ -61,7 +61,7 @@ header.scrolled{box-shadow:0 12px 40px rgba(0,0,0,.45)}
 .nav-links a.active{color:var(--text)}
 .nav-links a.active::after{transform:scaleX(1)}
 #constellation{position:fixed;inset:0;z-index:1;pointer-events:none;transition:opacity .6s ease}
-.node-chip{position:absolute;left:0;top:0;display:inline-flex;align-items:center;gap:7px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text);background:rgba(11,13,18,.72);border:1px solid var(--line);border-radius:99px;padding:6px 11px;pointer-events:auto;white-space:nowrap;backdrop-filter:blur(6px);transition:border-color .2s ease,background .2s ease;will-change:transform}
+.node-chip{position:absolute;left:0;top:0;display:inline-flex;align-items:center;gap:7px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text);background:rgba(11,13,18,.72);border:1px solid var(--line);border-radius:99px;padding:8px 13px;pointer-events:auto;white-space:nowrap;backdrop-filter:blur(6px);transition:border-color .2s ease,background .2s ease;will-change:transform}
 .node-chip i{width:6px;height:6px;border-radius:50%;background:var(--emerald2);flex:none}
 .node-chip:hover,.node-chip:focus-visible{border-color:rgba(16,185,129,.65);background:rgba(16,185,129,.14)}
 @media(max-width:900px){#constellation{display:none}}
@@ -387,19 +387,26 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px;margin-top:90px}
     ctx.strokeStyle='rgba(16,185,129,.5)';ctx.lineWidth=1;ctx.beginPath();
     edges.forEach(function(e){var a=projVerts[e[0]],b=projVerts[e[1]];ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);});
     ctx.stroke();
-    ring(1.38,.42+orbitTime*.03,'rgba(52,211,153,.30)');
-    ring(1.62,-.30-orbitTime*.024,'rgba(255,255,255,.13)');
-    function ring(scale,tilt,color){ctx.strokeStyle=color;ctx.lineWidth=1;ctx.beginPath();for(var i=0;i<=90;i++){var a=i/90*Math.PI*2;var p=[Math.cos(a),Math.sin(a)*Math.cos(tilt),Math.sin(a)*Math.sin(tilt)];var q=proj(p,scale);if(i===0)ctx.moveTo(q[0],q[1]);else ctx.lineTo(q[0],q[1]);}ctx.stroke();}
+    // Orbit rings are screen-space ellipses, decoupled from the wireframe
+    // rotation, so product nodes travel slowly enough to hover and click.
+    var tilt=-0.16, cosT=Math.cos(tilt), sinT=Math.sin(tilt);
+    var orbits=[
+      {rx:R*1.38,ry:R*0.85,speed:0.085,color:'rgba(52,211,153,.30)'},
+      {rx:R*1.66,ry:R*1.02,speed:-0.064,color:'rgba(255,255,255,.13)'}
+    ];
+    orbits.forEach(function(o){
+      ctx.strokeStyle=o.color;ctx.lineWidth=1;ctx.beginPath();
+      ctx.ellipse(cx,cy,o.rx,o.ry,tilt,0,Math.PI*2);ctx.stroke();
+    });
     // Product nodes: glowing point on its orbit, faint link to the core,
     // a signal pulse travelling outward, and the HTML chip riding on top.
-    var ringCfg=[{scale:1.38,tilt:.42+orbitTime*.03,speed:.022},{scale:1.62,tilt:-.30-orbitTime*.024,speed:-.017}];
     var showChips=W>900&&chips.length===nodes.length;
     nodes.forEach(function(n,idx){
-      var cfg=ringCfg[n.ring];
-      var a=n.phase+orbitTime*cfg.speed;
-      var p=[Math.cos(a),Math.sin(a)*Math.cos(cfg.tilt),Math.sin(a)*Math.sin(cfg.tilt)];
-      var q=proj(p,cfg.scale);
-      var depth=(q[2]+1.6)/3.2; // 0 far, 1 near
+      var o=orbits[n.ring];
+      var a=n.phase+orbitTime*o.speed;
+      var ex=Math.cos(a)*o.rx, ey=Math.sin(a)*o.ry;
+      var q=[cx+ex*cosT-ey*sinT, cy+ex*sinT+ey*cosT];
+      var depth=(Math.sin(a)+1)/2; // 0 far side, 1 near side
       ctx.strokeStyle='rgba(16,185,129,'+(0.05+depth*0.13).toFixed(3)+')';
       ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(q[0],q[1]);ctx.stroke();
       var pulse=((time*.35+idx*.17)%1);
