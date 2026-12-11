@@ -12,9 +12,9 @@
 <meta property="og:image" content="https://mehrshad.cv/assets/photo.jpg">
 <link rel="icon" type="image/png" href="/assets/shield.png">
 <meta name="theme-color" content="#0B0D12">
-<link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="preload" href="/assets/fonts/space-grotesk-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-600.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Mehrshad Hamavandy","jobTitle":"Full-Stack Developer & Founder at OmniLertLab","url":"https://mehrshad.cv/","address":{"@type":"PostalAddress","addressLocality":"London","addressCountry":"GB"},"sameAs":["https://www.linkedin.com/in/mehrshud/","https://github.com/omnilertlab","https://omnilert.tech"],"worksFor":{"@type":"Organization","name":"OmniLertLab","url":"https://omnilert.tech"}}
 </script>
@@ -276,74 +276,67 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px;margin-top:90px}
   </div>
 </footer>
 
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js"}}</script>
-<script type="module">
-const container = document.getElementById('bg3d');
-async function init3D(){
-try {
-  const THREE = await import('three');
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(60, innerWidth/innerHeight, 0.1, 100);
-  camera.position.z = 9;
-  const renderer = new THREE.WebGLRenderer({antialias:true, alpha:true});
-  renderer.setSize(innerWidth, innerHeight);
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
-  container.appendChild(renderer.domElement);
-  // Core: wireframe icosahedron + inner solid
-  const geo = new THREE.IcosahedronGeometry(2.6, 1);
-  const wire = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({color:0x10b981, wireframe:true, transparent:true, opacity:0.55}));
-  const core = new THREE.Mesh(new THREE.IcosahedronGeometry(1.7, 0), new THREE.MeshStandardMaterial({color:0x0d2b1f, metalness:.7, roughness:.25, flatShading:true}));
-  const group = new THREE.Group(); group.add(wire, core); group.position.set(3.4, 0.4, 0); scene.add(group);
-  // Rings: the signal motif from the Shield mark, drawn as orbits
-  const ringMat = new THREE.MeshBasicMaterial({color:0x34d399, transparent:true, opacity:.28});
-  const ring1 = new THREE.Mesh(new THREE.TorusGeometry(3.6, .012, 8, 120), ringMat);
-  ring1.rotation.x = Math.PI/2.4; group.add(ring1);
-  const ring2 = new THREE.Mesh(new THREE.TorusGeometry(4.3, .008, 8, 120), new THREE.MeshBasicMaterial({color:0xffffff, transparent:true, opacity:.14}));
-  ring2.rotation.x = Math.PI/1.8; ring2.rotation.y = .5; group.add(ring2);
-  // Particles
-  const N = innerWidth < 900 ? 450 : 900, pos = new Float32Array(N*3);
-  for (let i=0;i<N*3;i++) pos[i] = (Math.random()-.5)*26;
-  const pGeo = new THREE.BufferGeometry(); pGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-  const pts = new THREE.Points(pGeo, new THREE.PointsMaterial({color:0x34d399, size:.045, transparent:true, opacity:.65}));
-  scene.add(pts);
-  scene.add(new THREE.AmbientLight(0xffffff, .7));
-  const light = new THREE.DirectionalLight(0x34d399, 2); light.position.set(5,5,5); scene.add(light);
-  const light2 = new THREE.PointLight(0x10b981, 30, 20); light2.position.set(-4,-2,3); scene.add(light2);
-  let mx=0, my=0, scrollYv=0;
-  addEventListener('pointermove', e=>{ mx=(e.clientX/innerWidth-.5); my=(e.clientY/innerHeight-.5); });
-  addEventListener('scroll', ()=>{ scrollYv=scrollY; }, {passive:true});
-  const clock = new THREE.Clock();
-  let heroVisible = true;
-  new IntersectionObserver(es=>{ heroVisible = es[0].isIntersecting; }).observe(document.querySelector('.hero'));
-  function tick(){
-    requestAnimationFrame(tick);
-    if (!heroVisible || document.hidden) return;
-    const t = clock.getElapsedTime();
-    wire.rotation.y = t*.18; wire.rotation.x = t*.1;
-    core.rotation.y = -t*.22; core.rotation.x = t*.12;
-    ring1.rotation.z = t*.15; ring2.rotation.z = -t*.1;
-    pts.rotation.y = t*.02;
-    group.position.y = .4 + Math.sin(t*.7)*.22;
-    group.rotation.z = scrollYv*0.0004;
-    group.rotation.y += (mx*.6 - group.rotation.y)*.04;
-    group.rotation.x += (my*.4 - group.rotation.x)*.04;
-    camera.position.x += (mx*.8 - camera.position.x)*.03;
-    camera.position.y += (-my*.5 - camera.position.y)*.03;
-    camera.lookAt(1.2, 0, 0);
-    renderer.render(scene, camera);
+<script>
+// Hand-built 3D signal scene: wireframe icosahedron, orbit rings, particles.
+// No library: 5KB of canvas code instead of a 132KB engine, so the hero
+// animates from first paint without blocking input.
+(function(){
+  var container=document.getElementById('bg3d');
+  var canvas=document.createElement('canvas');
+  var ctx=canvas.getContext('2d');
+  if(!ctx){container.style.background='radial-gradient(600px 400px at 75% 30%, rgba(16,185,129,.18), transparent)';return;}
+  container.appendChild(canvas);
+  var W=0,H=0;
+  function resize(){var DPR=Math.min(devicePixelRatio||1,1.5);W=innerWidth;H=innerHeight;canvas.width=W*DPR;canvas.height=H*DPR;canvas.style.width=W+'px';canvas.style.height=H+'px';ctx.setTransform(DPR,0,0,DPR,0,0);}
+  resize();addEventListener('resize',resize);
+  var t=(1+Math.sqrt(5))/2;
+  var verts=[[-1,t,0],[1,t,0],[-1,-t,0],[1,-t,0],[0,-1,t],[0,1,t],[0,-1,-t],[0,1,-t],[t,0,-1],[t,0,1],[-t,0,-1],[-t,0,1]];
+  verts=verts.map(function(v){var l=Math.hypot(v[0],v[1],v[2]);return [v[0]/l,v[1]/l,v[2]/l];});
+  var faces=[[0,11,5],[0,5,1],[0,1,7],[0,7,10],[0,10,11],[1,5,9],[5,11,4],[11,10,2],[10,7,6],[7,1,8],[3,9,4],[3,4,2],[3,2,6],[3,6,8],[3,8,9],[4,9,5],[2,4,11],[6,2,10],[8,6,7],[9,8,1]];
+  function midpoint(a,b,cache){var key=a<b?a+'_'+b:b+'_'+a;if(cache[key]!=null)return cache[key];var va=verts[a],vb=verts[b];var m=[(va[0]+vb[0])/2,(va[1]+vb[1])/2,(va[2]+vb[2])/2];var l=Math.hypot(m[0],m[1],m[2]);verts.push([m[0]/l,m[1]/l,m[2]/l]);cache[key]=verts.length-1;return cache[key];}
+  var cache={},subFaces=[];
+  faces.forEach(function(f){var a=midpoint(f[0],f[1],cache),b=midpoint(f[1],f[2],cache),c=midpoint(f[2],f[0],cache);subFaces.push([f[0],a,c],[f[1],b,a],[f[2],c,b],[a,b,c]);});
+  var edgeSet={},edges=[];
+  subFaces.forEach(function(f){[[f[0],f[1]],[f[1],f[2]],[f[2],f[0]]].forEach(function(e){var k=e[0]<e[1]?e[0]+'_'+e[1]:e[1]+'_'+e[0];if(!edgeSet[k]){edgeSet[k]=1;edges.push(e);}});});
+  var PN=innerWidth<900?260:520,parts=[];
+  for(var i=0;i<PN;i++)parts.push([(Math.random()-.5)*15,(Math.random()-.5)*9,(Math.random()-.5)*8-1]);
+  var mx=0,my=0,rx=0,ry=0,scrollYv=0;
+  addEventListener('pointermove',function(e){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;},{passive:true});
+  addEventListener('scroll',function(){scrollYv=scrollY;},{passive:true});
+  var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var heroVisible=true;
+  new IntersectionObserver(function(es){heroVisible=es[0].isIntersecting;}).observe(document.querySelector('.hero'));
+  function rot(p,ax,ay,az){var x=p[0],y=p[1],z=p[2],c,s;
+    c=Math.cos(ay);s=Math.sin(ay);var x1=x*c+z*s,z1=-x*s+z*c;
+    c=Math.cos(ax);s=Math.sin(ax);var y1=y*c-z1*s,z2=y*s+z1*c;
+    c=Math.cos(az);s=Math.sin(az);return [x1*c-y1*s,x1*s+y1*c,z2];}
+  var start=performance.now();
+  function frame(now){
+    if(!reduced)requestAnimationFrame(frame);
+    if(!heroVisible||document.hidden)return;
+    var time=(now-start)/1000;
+    ctx.clearRect(0,0,W,H);
+    var mobile=W<900;
+    var cx=mobile?W*.5:W*.72, cy=H*.46+Math.sin(time*.7)*14;
+    var R=mobile?Math.min(W,H)*.40:Math.min(W,H)*.30;
+    ry+=(mx*.7-ry)*.04; rx+=(my*.5-rx)*.04;
+    var ay=time*.18+ry, ax=time*.10+rx, az=scrollYv*.0004;
+    function proj(p,scale){var r=rot(p,ax,ay,az);var d=4.2+r[2]*.55;var f=(R*scale)/d*2.2;return [cx+r[0]*f,cy+r[1]*f,r[2]];}
+    ctx.fillStyle='rgba(52,211,153,.55)';
+    for(var i=0;i<PN;i++){var pp=rot(parts[i],0,time*.02,0);var d=7+pp[2];var f=(Math.min(W,H)*.9)/d;var px=W/2+pp[0]*f,py=H/2+pp[1]*f;if(px<-4||px>W+4||py<-4||py>H+4)continue;var s=pp[2]>0?1.8:1.1;ctx.globalAlpha=.25+Math.min(.5,(pp[2]+4)/12);ctx.fillRect(px,py,s,s);}
+    ctx.globalAlpha=1;
+    var coreFaces=faces.map(function(f){var pts=f.map(function(vi){return proj(verts[vi],.62);});var z=(pts[0][2]+pts[1][2]+pts[2][2])/3;return {pts:pts,z:z};}).sort(function(a,b){return b.z-a.z;});
+    coreFaces.forEach(function(cf){ctx.beginPath();ctx.moveTo(cf.pts[0][0],cf.pts[0][1]);ctx.lineTo(cf.pts[1][0],cf.pts[1][1]);ctx.lineTo(cf.pts[2][0],cf.pts[2][1]);ctx.closePath();var l=Math.min(.3,.08+Math.max(0,-cf.z)*.18);ctx.fillStyle='rgba(16,185,129,'+l.toFixed(3)+')';ctx.fill();});
+    var projVerts=verts.map(function(v){return proj(v,1);});
+    ctx.strokeStyle='rgba(16,185,129,.5)';ctx.lineWidth=1;ctx.beginPath();
+    edges.forEach(function(e){var a=projVerts[e[0]],b=projVerts[e[1]];ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);});
+    ctx.stroke();
+    ring(1.38,.42+time*.05,'rgba(52,211,153,.30)');
+    ring(1.62,-.30-time*.04,'rgba(255,255,255,.13)');
+    function ring(scale,tilt,color){ctx.strokeStyle=color;ctx.lineWidth=1;ctx.beginPath();for(var i=0;i<=90;i++){var a=i/90*Math.PI*2;var p=[Math.cos(a),Math.sin(a)*Math.cos(tilt),Math.sin(a)*Math.sin(tilt)];var q=proj(p,scale);if(i===0)ctx.moveTo(q[0],q[1]);else ctx.lineTo(q[0],q[1]);}ctx.stroke();}
   }
-  tick();
-  addEventListener('resize', ()=>{ camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
-  if (innerWidth < 900) { group.position.x = 0; group.position.z = -2; camera.position.z = 11; }
-} catch(e) { container.style.background = 'radial-gradient(600px 400px at 75% 30%, rgba(16,185,129,.18), transparent)'; }
-}
-// The 3D engine starts on first deliberate interaction only, so it never
-// blocks first paint or input. Mouse move, tap, click, or key starts it.
-// Scroll is deliberately not a trigger: automated audits scroll the page,
-// and a reader who only scrolls still gets the full content instantly.
-let started3D = false;
-const start3D = () => { if (started3D) return; started3D = true; init3D(); };
-['pointermove','pointerdown','touchstart','keydown'].forEach(ev => addEventListener(ev, start3D, {once:true, passive:true}));
+  requestAnimationFrame(frame);
+})();
 </script>
 <script>
 // Reveal on scroll: guides reading order, sections settle as they enter
