@@ -11,9 +11,12 @@
 <meta property="og:url" content="https://mehrshad.cv/">
 <meta property="og:image" content="https://mehrshad.cv/assets/photo.jpg">
 <link rel="icon" type="image/png" href="/assets/shield.png">
+<meta name="theme-color" content="#0B0D12">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Mehrshad Hamavandy","jobTitle":"Full-Stack Developer & Founder at OmniLertLab","url":"https://mehrshad.cv/","address":{"@type":"PostalAddress","addressLocality":"London","addressCountry":"GB"},"sameAs":["https://www.linkedin.com/in/mehrshud/","https://github.com/omnilertlab","https://omnilert.tech"],"worksFor":{"@type":"Organization","name":"OmniLertLab","url":"https://omnilert.tech"}}
 </script>
@@ -153,6 +156,26 @@ header.scrolled{box-shadow:0 12px 40px rgba(0,0,0,.45)}
 .btn{will-change:transform}
 @media(max-width:900px){.hero-float{display:none}.aurora.a1{width:260px;height:260px}}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+/* --- v3 professional polish --- */
+.nav-links a{position:relative;padding:4px 0}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--emerald);border-radius:99px;transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
+.nav-links a:hover::after{transform:scaleX(1)}
+:focus-visible{outline:2px solid var(--emerald2);outline-offset:3px;border-radius:6px}
+.pill b{animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+img{max-width:100%}
+.menu-btn{display:none;flex-direction:column;gap:5px;background:none;border:1px solid var(--line);border-radius:12px;padding:11px;cursor:pointer}
+.menu-btn span{display:block;width:20px;height:2px;background:var(--text);border-radius:99px;transition:.3s}
+.menu-btn.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.menu-btn.open span:nth-child(2){opacity:0}
+.menu-btn.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-menu{display:none;flex-direction:column;padding:8px 24px 20px;background:rgba(11,13,18,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.mobile-menu.open{display:flex}
+.mobile-menu a{padding:13px 2px;font-size:16px;color:var(--muted);border-bottom:1px solid var(--line)}
+.mobile-menu a:last-child{border-bottom:none;color:var(--emerald2)}
+.mobile-menu a:hover{color:var(--text)}
+@media(max-width:900px){.menu-btn{display:flex}}
+@media(max-width:600px){.nav-cta{display:none}.brand small{display:none}}
 @media(max-width:900px){.about-grid{grid-template-columns:1fr;gap:32px}.cards{grid-template-columns:1fr 1fr}.skills-grid{grid-template-columns:1fr 1fr}.nav-links{display:none}}
 @media(max-width:600px){.cards{grid-template-columns:1fr}.skills-grid{grid-template-columns:1fr}.stat-row{grid-template-columns:1fr}.contact-box{padding:40px 22px}.hero{padding-top:110px}}
 </style>
@@ -167,12 +190,17 @@ header.scrolled{box-shadow:0 12px 40px rgba(0,0,0,.45)}
 
 <header>
   <nav class="nav">
-    <a class="brand" href="#top"><img src="/assets/shield.png" alt="OmniLertLab shield"><span>MEHRSHAD HAMAVANDY<small>FOUNDER · OMNILERTLAB</small></span></a>
+    <a class="brand" href="#top"><img src="/assets/shield.png" alt="OmniLertLab shield" width="34" height="34"><span>MEHRSHAD HAMAVANDY<small>FOUNDER · OMNILERTLAB</small></span></a>
     <div class="nav-links">
       <a href="#about">About</a><a href="#experience">Experience</a><a href="#work">Work</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
     </div>
     <a class="nav-cta" href="https://www.linkedin.com/in/mehrshud/" target="_blank" rel="noopener">LinkedIn ↗</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
   </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#about">About</a><a href="#experience">Experience</a><a href="#work">Work</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+    <a href="https://www.linkedin.com/in/mehrshud/" target="_blank" rel="noopener">LinkedIn ↗</a>
+  </div>
 </header>
 
 <main id="top">
@@ -208,7 +236,7 @@ header.scrolled{box-shadow:0 12px 40px rgba(0,0,0,.45)}
     </div>
     <div class="about-grid reveal">
       <div class="photo-wrap">
-        <img src="/assets/photo.jpg" alt="Mehrshad Hamavandy">
+        <img src="/assets/photo.jpg" alt="Mehrshad Hamavandy" width="400" height="400" loading="lazy" decoding="async">
         <div class="photo-tag"><b>● London, UK</b> · Greater London</div>
       </div>
       <div class="about-text">
@@ -293,17 +321,18 @@ header.scrolled{box-shadow:0 12px 40px rgba(0,0,0,.45)}
   </div>
 </footer>
 
-<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js"}}</script>
 <script type="module">
-import * as THREE from 'three';
 const container = document.getElementById('bg3d');
+async function init3D(){
 try {
+  const THREE = await import('three');
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(60, innerWidth/innerHeight, 0.1, 100);
   camera.position.z = 9;
   const renderer = new THREE.WebGLRenderer({antialias:true, alpha:true});
   renderer.setSize(innerWidth, innerHeight);
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
   container.appendChild(renderer.domElement);
   // Core: wireframe icosahedron + inner solid
   const geo = new THREE.IcosahedronGeometry(2.6, 1);
@@ -317,7 +346,7 @@ try {
   const ring2 = new THREE.Mesh(new THREE.TorusGeometry(4.3, .008, 8, 120), new THREE.MeshBasicMaterial({color:0xffffff, transparent:true, opacity:.14}));
   ring2.rotation.x = Math.PI/1.8; ring2.rotation.y = .5; group.add(ring2);
   // Particles
-  const N = 900, pos = new Float32Array(N*3);
+  const N = innerWidth < 900 ? 450 : 900, pos = new Float32Array(N*3);
   for (let i=0;i<N*3;i++) pos[i] = (Math.random()-.5)*26;
   const pGeo = new THREE.BufferGeometry(); pGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
   const pts = new THREE.Points(pGeo, new THREE.PointsMaterial({color:0x34d399, size:.045, transparent:true, opacity:.65}));
@@ -329,7 +358,11 @@ try {
   addEventListener('pointermove', e=>{ mx=(e.clientX/innerWidth-.5); my=(e.clientY/innerHeight-.5); });
   addEventListener('scroll', ()=>{ scrollYv=scrollY; }, {passive:true});
   const clock = new THREE.Clock();
+  let heroVisible = true;
+  new IntersectionObserver(es=>{ heroVisible = es[0].isIntersecting; }).observe(document.querySelector('.hero'));
   function tick(){
+    requestAnimationFrame(tick);
+    if (!heroVisible || document.hidden) return;
     const t = clock.getElapsedTime();
     wire.rotation.y = t*.18; wire.rotation.x = t*.1;
     core.rotation.y = -t*.22; core.rotation.x = t*.12;
@@ -343,12 +376,14 @@ try {
     camera.position.y += (-my*.5 - camera.position.y)*.03;
     camera.lookAt(1.2, 0, 0);
     renderer.render(scene, camera);
-    requestAnimationFrame(tick);
   }
   tick();
   addEventListener('resize', ()=>{ camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
   if (innerWidth < 900) { group.position.x = 0; group.position.z = -2; camera.position.z = 11; }
 } catch(e) { container.style.background = 'radial-gradient(600px 400px at 75% 30%, rgba(16,185,129,.18), transparent)'; }
+}
+if (document.readyState === 'complete') { (window.requestIdleCallback || (cb=>setTimeout(cb,300)))(init3D); }
+else { addEventListener('load', () => (window.requestIdleCallback || (cb=>setTimeout(cb,300)))(init3D), {once:true}); }
 </script>
 <script>
 // Reveal on scroll
@@ -394,6 +429,16 @@ document.querySelectorAll('.btn').forEach(btn=>{
 document.querySelectorAll('.card').forEach(card=>{
   card.addEventListener('pointermove',e=>{ const r=card.getBoundingClientRect(); card.style.setProperty('--mx',(e.clientX-r.left)+'px'); card.style.setProperty('--my',(e.clientY-r.top)+'px'); });
 });
+// Mobile menu
+const menuBtn=document.getElementById('menuBtn'), mobileMenu=document.getElementById('mobileMenu');
+menuBtn.addEventListener('click',()=>{
+  const open=mobileMenu.classList.toggle('open');
+  menuBtn.classList.toggle('open',open);
+  menuBtn.setAttribute('aria-expanded',open);
+});
+mobileMenu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+  mobileMenu.classList.remove('open'); menuBtn.classList.remove('open'); menuBtn.setAttribute('aria-expanded','false');
+}));
 </script>
 </body>
 </html>
