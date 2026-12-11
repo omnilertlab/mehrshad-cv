@@ -379,9 +379,9 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px;margin-top:90px}
     // Centre the constellation in the free space right of the headline,
     // measured live, so pills never cross the type at any width.
     var bound=mobile?0:headlineRight+64;
-    var cx=mobile?W*.5:(bound+W)/2, cy=H*.46+Math.sin(time*.7)*14;
+    var cx=mobile?W*.5:(bound+W)/2-16, cy=H*.46+Math.sin(time*.7)*14;
     var R=mobile?Math.min(W,H)*.40:Math.min(Math.min(W,H)*.30,W*.20);
-    var outerRx=mobile?R*1.66:Math.max(Math.min(R*1.66,(W-bound)/2-56),130);
+    var outerRx=mobile?R*1.66:Math.max(Math.min(R*1.66,(W-bound)/2-96),130);
     if(!mobile)R=Math.min(R,outerRx/1.12);
     ry+=(mx*.7-ry)*.04; rx+=(my*.5-rx)*.04;
     var ay=time*.18+ry, ax=time*.10+rx, az=scrollYv*.0004;
