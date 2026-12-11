@@ -325,8 +325,11 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px;margin-top:90px}
   if(!ctx){container.style.background='radial-gradient(600px 400px at 75% 30%, rgba(16,185,129,.18), transparent)';return;}
   container.appendChild(canvas);
   var W=0,H=0;
-  function resize(){var DPR=Math.min(devicePixelRatio||1,1.5);W=innerWidth;H=innerHeight;canvas.width=W*DPR;canvas.height=H*DPR;canvas.style.width=W+'px';canvas.style.height=H+'px';ctx.setTransform(DPR,0,0,DPR,0,0);}
+  var headlineRight=700;
+  function measureHeadline(){var h=document.querySelector('.hero h1');if(h)headlineRight=h.getBoundingClientRect().right;}
+  function resize(){var DPR=Math.min(devicePixelRatio||1,1.5);W=innerWidth;H=innerHeight;canvas.width=W*DPR;canvas.height=H*DPR;canvas.style.width=W+'px';canvas.style.height=H+'px';ctx.setTransform(DPR,0,0,DPR,0,0);measureHeadline();}
   resize();addEventListener('resize',resize);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(measureHeadline);
   var t=(1+Math.sqrt(5))/2;
   var verts=[[-1,t,0],[1,t,0],[-1,-t,0],[1,-t,0],[0,-1,t],[0,1,t],[0,-1,-t],[0,1,-t],[t,0,-1],[t,0,1],[-t,0,-1],[-t,0,1]];
   verts=verts.map(function(v){var l=Math.hypot(v[0],v[1],v[2]);return [v[0]/l,v[1]/l,v[2]/l];});
@@ -373,8 +376,13 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px;margin-top:90px}
     if(!chipHovered)orbitTime+=dt;
     ctx.clearRect(0,0,W,H);
     var mobile=W<900;
-    var cx=mobile?W*.5:W*.73, cy=H*.46+Math.sin(time*.7)*14;
+    // Centre the constellation in the free space right of the headline,
+    // measured live, so pills never cross the type at any width.
+    var bound=mobile?0:headlineRight+64;
+    var cx=mobile?W*.5:(bound+W)/2, cy=H*.46+Math.sin(time*.7)*14;
     var R=mobile?Math.min(W,H)*.40:Math.min(Math.min(W,H)*.30,W*.20);
+    var outerRx=mobile?R*1.66:Math.max(Math.min(R*1.66,(W-bound)/2-56),130);
+    if(!mobile)R=Math.min(R,outerRx/1.12);
     ry+=(mx*.7-ry)*.04; rx+=(my*.5-rx)*.04;
     var ay=time*.18+ry, ax=time*.10+rx, az=scrollYv*.0004;
     function proj(p,scale){var r=rot(p,ax,ay,az);var d=4.2+r[2]*.55;var f=(R*scale)/d*2.2;return [cx+r[0]*f,cy+r[1]*f,r[2]];}
@@ -390,8 +398,6 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px;margin-top:90px}
     // Orbit rings are screen-space ellipses, decoupled from the wireframe
     // rotation, so product nodes travel slowly enough to hover and click.
     var tilt=-0.16, cosT=Math.cos(tilt), sinT=Math.sin(tilt);
-    // Keep the outer orbit clear of the headline (which ends near x=700).
-    var outerRx=mobile?R*1.66:Math.max(Math.min(R*1.66,cx-700),R*1.15);
     var orbits=[
       {rx:outerRx*0.83,ry:outerRx*0.51,speed:0.045,color:'rgba(52,211,153,.30)'},
       {rx:outerRx,ry:outerRx*0.615,speed:-0.034,color:'rgba(255,255,255,.13)'}
