@@ -60,11 +60,11 @@ header.scrolled{box-shadow:0 12px 40px rgba(0,0,0,.45)}
 .nav-links a:hover::after{transform:scaleX(1)}
 .nav-links a.active{color:var(--text)}
 .nav-links a.active::after{transform:scaleX(1)}
-#constellation{position:fixed;inset:0;z-index:1;pointer-events:none;transition:opacity .6s ease}
+#constellation{position:fixed;inset:0;z-index:4;pointer-events:none;transition:opacity .6s ease}
 .node-chip{position:absolute;left:0;top:0;display:inline-flex;align-items:center;gap:7px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text);background:rgba(11,13,18,.72);border:1px solid var(--line);border-radius:99px;padding:8px 13px;pointer-events:auto;white-space:nowrap;backdrop-filter:blur(6px);transition:border-color .2s ease,background .2s ease;will-change:transform}
 .node-chip i{width:6px;height:6px;border-radius:50%;background:var(--emerald2);flex:none}
 .node-chip:hover,.node-chip:focus-visible{border-color:rgba(16,185,129,.65);background:rgba(16,185,129,.14)}
-@media(max-width:900px){#constellation{display:none}}
+@media(max-width:1280px){#constellation{display:none}}
 .work-row:target{background:rgba(16,185,129,.08);box-shadow:inset 2px 0 0 var(--emerald)}
 .work-row,.section{scroll-margin-top:96px}
 .nav-cta{font-size:13px;font-weight:600;border:1px solid var(--emerald);color:var(--emerald2);padding:11px 18px;border-radius:10px;transition:.25s}
@@ -373,8 +373,8 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px;margin-top:90px}
     if(!chipHovered)orbitTime+=dt;
     ctx.clearRect(0,0,W,H);
     var mobile=W<900;
-    var cx=mobile?W*.5:W*.72, cy=H*.46+Math.sin(time*.7)*14;
-    var R=mobile?Math.min(W,H)*.40:Math.min(W,H)*.30;
+    var cx=mobile?W*.5:W*.73, cy=H*.46+Math.sin(time*.7)*14;
+    var R=mobile?Math.min(W,H)*.40:Math.min(Math.min(W,H)*.30,W*.20);
     ry+=(mx*.7-ry)*.04; rx+=(my*.5-rx)*.04;
     var ay=time*.18+ry, ax=time*.10+rx, az=scrollYv*.0004;
     function proj(p,scale){var r=rot(p,ax,ay,az);var d=4.2+r[2]*.55;var f=(R*scale)/d*2.2;return [cx+r[0]*f,cy+r[1]*f,r[2]];}
@@ -390,9 +390,11 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px;margin-top:90px}
     // Orbit rings are screen-space ellipses, decoupled from the wireframe
     // rotation, so product nodes travel slowly enough to hover and click.
     var tilt=-0.16, cosT=Math.cos(tilt), sinT=Math.sin(tilt);
+    // Keep the outer orbit clear of the headline (which ends near x=700).
+    var outerRx=mobile?R*1.66:Math.max(Math.min(R*1.66,cx-700),R*1.15);
     var orbits=[
-      {rx:R*1.38,ry:R*0.85,speed:0.085,color:'rgba(52,211,153,.30)'},
-      {rx:R*1.66,ry:R*1.02,speed:-0.064,color:'rgba(255,255,255,.13)'}
+      {rx:outerRx*0.83,ry:outerRx*0.51,speed:0.045,color:'rgba(52,211,153,.30)'},
+      {rx:outerRx,ry:outerRx*0.615,speed:-0.034,color:'rgba(255,255,255,.13)'}
     ];
     orbits.forEach(function(o){
       ctx.strokeStyle=o.color;ctx.lineWidth=1;ctx.beginPath();
@@ -400,7 +402,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px;margin-top:90px}
     });
     // Product nodes: glowing point on its orbit, faint link to the core,
     // a signal pulse travelling outward, and the HTML chip riding on top.
-    var showChips=W>900&&chips.length===nodes.length;
+    var showChips=W>1280&&chips.length===nodes.length;
     nodes.forEach(function(n,idx){
       var o=orbits[n.ring];
       var a=n.phase+orbitTime*o.speed;
