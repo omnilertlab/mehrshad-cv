@@ -326,7 +326,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px;margin-top:90px}
   container.appendChild(canvas);
   var W=0,H=0;
   var headlineRight=700;
-  function measureHeadline(){var h=document.querySelector('.hero h1');if(h)headlineRight=h.getBoundingClientRect().right;}
+  function measureHeadline(){var h=document.querySelector('.hero h1');if(!h)return;var range=document.createRange();range.selectNodeContents(h);var rects=range.getClientRects(),right=0;for(var i=0;i<rects.length;i++)right=Math.max(right,rects[i].right);if(right>0)headlineRight=right;}
   function resize(){var DPR=Math.min(devicePixelRatio||1,1.5);W=innerWidth;H=innerHeight;canvas.width=W*DPR;canvas.height=H*DPR;canvas.style.width=W+'px';canvas.style.height=H+'px';ctx.setTransform(DPR,0,0,DPR,0,0);measureHeadline();}
   resize();addEventListener('resize',resize);
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(measureHeadline);
