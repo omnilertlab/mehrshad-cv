@@ -15,12 +15,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
+<link rel="preload" href="/assets/fonts/space-grotesk-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Mehrshad Hamavandy","jobTitle":"Full-Stack Developer & Founder at OmniLertLab","url":"https://mehrshad.cv/","address":{"@type":"PostalAddress","addressLocality":"London","addressCountry":"GB"},"sameAs":["https://www.linkedin.com/in/mehrshud/","https://github.com/omnilertlab","https://omnilert.tech"],"worksFor":{"@type":"Organization","name":"OmniLertLab","url":"https://omnilert.tech"}}
 </script>
 <style>
+@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/space-grotesk-700.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/inter-400.woff2) format('woff2')}
 :root{--bg:#0B0D12;--surface:#12151C;--surface2:#1A1F29;--line:rgba(255,255,255,.08);--text:#F4F6F8;--muted:#9AA3B2;--emerald:#10B981;--emerald2:#34D399;--glow:rgba(16,185,129,.35)}
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -101,7 +105,7 @@ section{max-width:1180px;margin:0 auto;padding:0 24px}
 .card a.link{color:var(--emerald2);font-size:13.5px;font-weight:600}
 .skills-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .skill{border:1px solid var(--line);background:var(--surface);border-radius:18px;padding:22px}
-.skill h4{font-family:'Space Grotesk',sans-serif;font-size:16px;margin-bottom:10px}
+.skill h3{font-family:'Space Grotesk',sans-serif;font-size:16px;margin-bottom:10px}
 .skill .bar{height:6px;border-radius:99px;background:var(--surface2);overflow:hidden}
 .skill .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--emerald),var(--emerald2));border-radius:99px}
 .skill p{color:var(--muted);font-size:13px;margin-top:12px;line-height:1.55}
@@ -125,7 +129,7 @@ header.scrolled{box-shadow:0 12px 40px rgba(0,0,0,.45)}
 .hero-sub{animation:heroIn 1s .12s cubic-bezier(.2,.7,.2,1) both}
 .hero-actions{animation:heroIn 1s .24s cubic-bezier(.2,.7,.2,1) both}
 .hero-meta{animation:heroIn 1s .36s cubic-bezier(.2,.7,.2,1) both}
-@keyframes heroIn{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes heroIn{from{transform:translateY(28px)}to{transform:none}}
 .hero h1 .em{background:linear-gradient(90deg,#34D399,#10B981,#A7F3D0,#34D399);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;animation:shimmer 5s linear infinite}
 @keyframes shimmer{to{background-position:200% 0}}
 .aurora{position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none;opacity:.5;z-index:0}
@@ -142,7 +146,7 @@ header.scrolled{box-shadow:0 12px 40px rgba(0,0,0,.45)}
 .card{position:relative;overflow:hidden}
 .card::before{content:"";position:absolute;inset:0;background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(16,185,129,.16),transparent 65%);opacity:0;transition:opacity .3s;pointer-events:none}
 .card:hover::before{opacity:1}
-.skill .bar i{width:0;transition:width 1.4s cubic-bezier(.2,.7,.2,1)}
+.skill .bar i{width:100%;transform:scaleX(0);transform-origin:left;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
 .marquee:hover span{animation-play-state:paused}
 .photo-wrap img{transition:transform .5s ease,filter .5s ease}
 .photo-wrap:hover img{transform:scale(1.02);filter:saturate(1.05)}
@@ -236,7 +240,7 @@ img{max-width:100%}
     </div>
     <div class="about-grid reveal">
       <div class="photo-wrap">
-        <img src="/assets/photo.jpg" alt="Mehrshad Hamavandy" width="400" height="400" loading="lazy" decoding="async">
+        <picture><source srcset="/assets/photo.webp" type="image/webp"><img src="/assets/photo.jpg" alt="Mehrshad Hamavandy" width="400" height="400" loading="lazy" decoding="async"></picture>
         <div class="photo-tag"><b>● London, UK</b> · Greater London</div>
       </div>
       <div class="about-text">
@@ -289,10 +293,10 @@ img{max-width:100%}
       <p class="section-desc">Top skills from my LinkedIn profile — backed by 12 certifications, including CCNA / CCNP-level Cisco wireless and security work.</p>
     </div>
     <div class="skills-grid reveal">
-      <div class="skill"><h4>Full-Stack Development</h4><div class="bar"><i data-w="94"></i></div><p>End-to-end web products — Next.js, APIs, workers, storefronts, and checkouts.</p></div>
-      <div class="skill"><h4>Cisco Wireless &amp; Security</h4><div class="bar"><i data-w="92"></i></div><p>Enterprise wireless design, security, CCNA / CCNP-level networking.</p></div>
-      <div class="skill"><h4>JavaScript / TypeScript</h4><div class="bar"><i data-w="90"></i></div><p>The language of everything I ship — front-end, APIs, workers, and plugins.</p></div>
-      <div class="skill"><h4>Cloudflare &amp; Edge</h4><div class="bar"><i data-w="88"></i></div><p>Workers, D1, R2, and edge APIs running at $0 on the free tier.</p></div>
+      <div class="skill"><h3>Full-Stack Development</h3><div class="bar"><i data-w="94"></i></div><p>End-to-end web products — Next.js, APIs, workers, storefronts, and checkouts.</p></div>
+      <div class="skill"><h3>Cisco Wireless &amp; Security</h3><div class="bar"><i data-w="92"></i></div><p>Enterprise wireless design, security, CCNA / CCNP-level networking.</p></div>
+      <div class="skill"><h3>JavaScript / TypeScript</h3><div class="bar"><i data-w="90"></i></div><p>The language of everything I ship — front-end, APIs, workers, and plugins.</p></div>
+      <div class="skill"><h3>Cloudflare &amp; Edge</h3><div class="bar"><i data-w="88"></i></div><p>Workers, D1, R2, and edge APIs running at $0 on the free tier.</p></div>
     </div>
   </section>
 
@@ -382,8 +386,11 @@ try {
   if (innerWidth < 900) { group.position.x = 0; group.position.z = -2; camera.position.z = 11; }
 } catch(e) { container.style.background = 'radial-gradient(600px 400px at 75% 30%, rgba(16,185,129,.18), transparent)'; }
 }
-if (document.readyState === 'complete') { (window.requestIdleCallback || (cb=>setTimeout(cb,300)))(init3D); }
-else { addEventListener('load', () => (window.requestIdleCallback || (cb=>setTimeout(cb,300)))(init3D), {once:true}); }
+let started3D = false;
+const start3D = () => { if (started3D) return; started3D = true; init3D(); };
+['pointermove','pointerdown','touchstart','scroll','keydown'].forEach(ev => addEventListener(ev, start3D, {once:true, passive:true}));
+if (document.readyState === 'complete') { setTimeout(start3D, 6000); }
+else { addEventListener('load', () => setTimeout(start3D, 6000), {once:true}); }
 </script>
 <script>
 // Reveal on scroll
@@ -418,7 +425,7 @@ const cio=new IntersectionObserver(es=>es.forEach(e=>{
 }),{threshold:.5});
 document.querySelectorAll('.count').forEach(c=>cio.observe(c));
 // Skill bars fill on scroll
-const bio=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.style.width=e.target.dataset.w+'%'; bio.unobserve(e.target);} }),{threshold:.4});
+const bio=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.style.transform='scaleX('+(e.target.dataset.w/100)+')'; bio.unobserve(e.target);} }),{threshold:.4});
 document.querySelectorAll('.skill .bar i').forEach(b=>bio.observe(b));
 // Magnetic buttons
 document.querySelectorAll('.btn').forEach(btn=>{
