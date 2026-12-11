@@ -10,11 +10,17 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mehrshad.cv/">
 <meta property="og:image" content="https://mehrshad.cv/assets/photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mehrshad Hamavandy | Full-Stack Developer & Founder, OmniLertLab">
+<meta name="twitter:description" content="Building fast developer APIs, MCP trust infrastructure, and game-server software from London.">
+<meta name="twitter:image" content="https://mehrshad.cv/assets/photo.jpg">
+<link rel="canonical" href="https://mehrshad.cv/">
 <link rel="icon" type="image/png" href="/assets/shield.png">
 <meta name="theme-color" content="#0B0D12">
 <link rel="preload" href="/assets/fonts/space-grotesk-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Mehrshad Hamavandy","jobTitle":"Full-Stack Developer & Founder at OmniLertLab","url":"https://mehrshad.cv/","address":{"@type":"PostalAddress","addressLocality":"London","addressCountry":"GB"},"sameAs":["https://www.linkedin.com/in/mehrshud/","https://github.com/omnilertlab","https://omnilert.tech"],"worksFor":{"@type":"Organization","name":"OmniLertLab","url":"https://omnilert.tech"}}
 </script>
@@ -25,6 +31,7 @@
 @font-face{font-family:'Inter';font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/inter-600.woff2) format('woff2')}
 @font-face{font-family:'Inter';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/inter-700.woff2) format('woff2')}
 @font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/jetbrains-mono-400.woff2) format('woff2')}
+@font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:swap;src:url(/assets/fonts/instrument-serif-italic.woff2) format('woff2')}
 :root{--bg:#0B0D12;--surface:#12151C;--surface2:#1A1F29;--line:rgba(255,255,255,.09);--text:#F4F6F8;--muted:#9AA3B2;--emerald:#10B981;--emerald2:#34D399}
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -72,6 +79,7 @@ section{max-width:1180px;margin:0 auto;padding:0 24px}
 .hero h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(52px,9vw,108px);line-height:.95;letter-spacing:-.03em;margin:26px 0 8px;font-weight:700;animation:heroIn 1s cubic-bezier(.2,.7,.2,1) both}
 .hero h1 .stroke{color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.75)}
 .hero h1 .em{color:var(--emerald2)}
+.hero h1 .serif{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.01em;color:var(--text)}
 .hero-sub{font-size:clamp(18px,2.4vw,24px);color:var(--muted);max-width:640px;line-height:1.55;margin-top:18px;animation:heroIn 1s .12s cubic-bezier(.2,.7,.2,1) both}
 .hero-sub b{color:var(--text);font-weight:600}
 .hero-actions{display:flex;gap:14px;margin-top:36px;flex-wrap:wrap;animation:heroIn 1s .24s cubic-bezier(.2,.7,.2,1) both}
@@ -93,7 +101,8 @@ section{max-width:1180px;margin:0 auto;padding:0 24px}
 .section-head h2::after{content:"";position:absolute;left:0;bottom:-8px;height:3px;width:56px;background:var(--emerald);border-radius:99px}
 .section-desc{color:var(--muted);max-width:640px;line-height:1.65;margin-bottom:44px}
 .about-grid{display:grid;grid-template-columns:340px 1fr;gap:56px;align-items:start}
-.photo-wrap{position:relative}
+.photo-wrap{position:relative;z-index:0}
+.photo-wrap::after{content:"";position:absolute;inset:0;border:1px solid rgba(16,185,129,.45);border-radius:20px;transform:translate(16px,16px);z-index:-1}
 .photo-wrap img{width:100%;aspect-ratio:1;border-radius:20px;object-fit:cover;border:1px solid var(--line);filter:saturate(.92);transition:filter .5s ease}
 .photo-wrap:hover img{filter:saturate(1.05)}
 .photo-tag{position:absolute;left:18px;bottom:18px;z-index:2;font-size:12.5px;background:rgba(11,13,18,.88);border:1px solid var(--line);padding:9px 13px;border-radius:10px}
@@ -113,9 +122,16 @@ section{max-width:1180px;margin:0 auto;padding:0 24px}
 .tl-item h3 span{color:var(--emerald2)}
 .tl-date{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);margin:6px 0 10px;letter-spacing:.06em}
 .tl-item p{color:var(--muted);line-height:1.65;max-width:720px}
+.band{background:rgba(255,255,255,.02);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .work-list{border-top:1px solid var(--line)}
 .work-row{display:grid;grid-template-columns:64px 1fr auto;gap:24px;align-items:start;padding:30px 12px;border-bottom:1px solid var(--line);transition:background .25s}
 .work-row:hover{background:rgba(255,255,255,.025)}
+.work-row h3{transition:transform .25s ease,color .25s ease}
+.work-row:hover h3{transform:translateX(6px);color:var(--emerald2)}
+.status{display:inline-flex;align-items:center;gap:7px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--emerald2);border:1px solid rgba(16,185,129,.4);border-radius:6px;padding:5px 9px}
+.status i{width:6px;height:6px;border-radius:50%;background:var(--emerald2);flex:none}
+.status.review{color:#FBBF24;border-color:rgba(251,191,36,.4)}
+.status.review i{background:#FBBF24}
 .work-idx{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--emerald2);padding-top:5px}
 .work-row h3{font-family:'Space Grotesk',sans-serif;font-size:22px;margin-bottom:8px}
 .work-row p{color:var(--muted);font-size:15px;line-height:1.65;max-width:680px;margin-bottom:14px}
@@ -144,14 +160,15 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px;margin-top:90px}
 @media(max-width:900px){.about-grid{grid-template-columns:1fr;gap:32px}.skills-grid{grid-template-columns:1fr 1fr}.nav-links{display:none}.menu-btn{display:flex}}
 @media(max-width:600px){.skills-grid{grid-template-columns:1fr}.stat-row{grid-template-columns:1fr}.hero{padding-top:110px}.nav-cta{display:none}.brand small{display:none}.work-row{grid-template-columns:1fr;gap:10px}.work-idx{padding-top:0}.work-link{padding-top:2px}}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+@media print{body{background:#fff;color:#111}header,#bg3d,.grain,.orb,.progress,.to-top,.scroll-hint,.hero-actions,.contact-links{display:none!important}.hero{min-height:auto;padding-top:40px}.hero h1 .stroke{color:#111;-webkit-text-stroke:0}.hero h1 .em,.hero h1 .serif{color:#0B6B4A}.section{padding:36px 0 10px}.reveal{opacity:1;transform:none}a{color:#111}}
 </style>
 </head>
 <body>
 <a class="skip-link" href="#about">Skip to content</a>
-<div class="progress" id="progress"></div>
-<div id="bg3d"></div>
-<div class="grain"></div>
-<div class="orb"></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div id="bg3d" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="orb" aria-hidden="true"></div>
 
 <header>
   <nav class="nav">
@@ -171,7 +188,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px;margin-top:90px}
 <main id="top">
   <section class="hero">
     <p class="spec-line"><span class="signal-dot"></span>London, United Kingdom. Full-Stack and Cisco Wireless and Security.</p>
-    <h1>Mehrshad<br><span class="stroke">Hamavandy</span><br><span class="em">Builds things<br>that ship.</span></h1>
+    <h1>Mehrshad<br><span class="stroke">Hamavandy</span><br><span class="em">Builds things<br>that <span class="serif">ship.</span></span></h1>
     <p class="hero-sub">Full-Stack Developer and Cisco Wireless and Security Specialist. <b>Founder at OmniLertLab</b>, building fast developer APIs, MCP trust infrastructure, and game-server software. Built autonomously, sold worldwide.</p>
     <div class="hero-actions">
       <a class="btn btn-primary" href="#work">See the work</a>
@@ -194,7 +211,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px;margin-top:90px}
     <div class="about-grid reveal">
       <div class="photo-wrap">
         <picture><source srcset="/assets/photo.webp" type="image/webp"><img src="/assets/photo.jpg" alt="Mehrshad Hamavandy" width="400" height="400" loading="lazy" decoding="async"></picture>
-        <div class="photo-tag"><b>London, UK</b> · Greater London</div>
+        <div class="photo-tag"><b>London, UK</b> · 51.5074° N, 0.1278° W</div>
       </div>
       <div class="about-text">
         <p>I'm Mehrshad Hamavandy, a <b>Full-Stack Developer and Cisco Wireless and Security Specialist</b> based in London. I spent years running networks and building for the web: CEO of AvidaCo, web developer at Envato, IT support at Snappfood, instructor at FaraDars. Then, in September 2026, I founded <b>OmniLertLab</b>.</p>
@@ -216,27 +233,29 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px;margin-top:90px}
     </div>
     <div class="timeline reveal">
       <div class="tl-item"><h3>Founder, <span>OmniLertLab</span></h3><div class="tl-date">SEP 2026 TO PRESENT · GREATER LONDON</div><p>Developer APIs, remote MCP servers, Apify Actors, and Minecraft / FiveM game-server software. Building an autonomous software studio: Edge APIs, MCP Trust Ledger, game studio, and Whop apps.</p></div>
-      <div class="tl-item"><h3>Chief Executive Officer, <span>AvidaCo</span></h3><div class="tl-date">FEB 2020 TO JUL 2026</div><p>Led the company for over six years, across web development and technology services.</p></div>
-      <div class="tl-item"><h3>Web Developer, <span>Envato</span></h3><div class="tl-date">MAY 2019 TO JUL 2025</div><p>Web development on the Envato marketplace, building themes, templates, and web products for a global audience.</p></div>
-      <div class="tl-item"><h3>IT Support, <span>Snappfood</span></h3><div class="tl-date">FEB 2018 TO JAN 2019</div><p>IT support in a fast-moving food-delivery operation.</p></div>
-      <div class="tl-item"><h3>Instructor, <span>FaraDars</span></h3><div class="tl-date">APR 2015 TO SEP 2018</div><p>Teaching, sharing practical technical knowledge with students across Iran's largest online learning platform.</p></div>
+      <div class="tl-item"><h3>Chief Executive Officer, <span>AvidaCo</span></h3><div class="tl-date">FEB 2020 TO JUL 2026 · 6.5 YEARS</div><p>Led the company for over six years, across web development and technology services.</p></div>
+      <div class="tl-item"><h3>Web Developer, <span>Envato</span></h3><div class="tl-date">MAY 2019 TO JUL 2025 · 6 YEARS</div><p>Web development on the Envato marketplace, building themes, templates, and web products for a global audience.</p></div>
+      <div class="tl-item"><h3>IT Support, <span>Snappfood</span></h3><div class="tl-date">FEB 2018 TO JAN 2019 · 1 YEAR</div><p>IT support in a fast-moving food-delivery operation.</p></div>
+      <div class="tl-item"><h3>Instructor, <span>FaraDars</span></h3><div class="tl-date">APR 2015 TO SEP 2018 · 3.5 YEARS</div><p>Teaching, sharing practical technical knowledge with students across Iran's largest online learning platform.</p></div>
     </div>
   </section>
 
+  <div class="band">
   <section class="section" id="work">
     <div class="reveal">
       <div class="section-head"><span class="section-num">03 /</span><h2>Selected work</h2></div>
       <p class="section-desc">Six live products from OmniLertLab, each deployed and documented with a public storefront or repository.</p>
     </div>
     <div class="work-list reveal">
-      <article class="work-row"><span class="work-idx">01</span><div><h3>Edge API &amp; MCP Factory</h3><p>Fast developer APIs on Cloudflare Workers: compliance and sanctions screening, VAT and IBAN validation, email and domain trust, webpage-to-Markdown. Sold via RapidAPI and Polar.</p><div class="tag-row"><span class="tag hot">Cloudflare Workers</span><span class="tag">x402 · USDC</span><span class="tag">MCP</span></div></div><a class="work-link" href="https://api.omnilert.tech" target="_blank" rel="noopener">api.omnilert.tech ↗</a></article>
-      <article class="work-row"><span class="work-idx">02</span><div><h3>MCP Trust Ledger &amp; mcp-lock</h3><p>Public trust directory for MCP servers with live conformance and schema-drift badges. 56 verified servers, 720 tools pinned. CLI published on npm.</p><div class="tag-row"><span class="tag hot">npm · mcp-lock</span><span class="tag">Trust badges</span><span class="tag">Cloudflare</span></div></div><a class="work-link" href="https://github.com/omnilertlab/mcp-lock" target="_blank" rel="noopener">github.com/omnilertlab/mcp-lock ↗</a></article>
-      <article class="work-row"><span class="work-idx">03</span><div><h3>Game-Server Studio</h3><p>Minecraft Paper and Folia plugins plus FiveM tooling: FoliaShop Pro, FoliaShop Lite, QBX Toolkit. Live Polar checkouts and storefronts.</p><div class="tag-row"><span class="tag hot">Paper · Folia</span><span class="tag">FiveM · QBX</span><span class="tag">Polar</span></div></div><a class="work-link" href="https://games.omnilert.tech" target="_blank" rel="noopener">games.omnilert.tech ↗</a></article>
-      <article class="work-row"><span class="work-idx">04</span><div><h3>SplitCraft for Framer</h3><p>Zero-flicker, cookie-free native A/B testing, conversion funnels, and UTM personalisation for Framer. One-time licences via Polar.</p><div class="tag-row"><span class="tag hot">Framer Plugin</span><span class="tag">A/B Testing</span><span class="tag">CRO</span></div></div><a class="work-link" href="https://github.com/omnilertlab/framer-splitcraft" target="_blank" rel="noopener">framer-splitcraft ↗</a></article>
-      <article class="work-row"><span class="work-idx">05</span><div><h3>Camber, EU Compliance</h3><p>Continuous technical-baseline monitoring for the EAA, CRA, and EU AI Act: WCAG scans, exploited-vulnerability watch, AI-disclosure detection.</p><div class="tag-row"><span class="tag hot">EAA · CRA · AI Act</span><span class="tag">WCAG 2.2 AA</span><span class="tag">Postmark</span></div></div><a class="work-link" href="https://camber.omnilert.tech" target="_blank" rel="noopener">camber.omnilert.tech ↗</a></article>
-      <article class="work-row"><span class="work-idx">06</span><div><h3>PulseKeep &amp; ChargeShield</h3><p>Whop apps for member activation, verified wins, and revenue-at-risk and 3DS rescue, plus a storefront of dispute frameworks and legal packs.</p><div class="tag-row"><span class="tag hot">Whop</span><span class="tag">Cloudflare D1</span><span class="tag">Payments</span></div></div><a class="work-link" href="https://whop.com/omnilert-lab/" target="_blank" rel="noopener">whop.com/omnilert-lab ↗</a></article>
+      <article class="work-row"><span class="work-idx">01</span><div><h3>Edge API &amp; MCP Factory</h3><p>Fast developer APIs on Cloudflare Workers: compliance and sanctions screening, VAT and IBAN validation, email and domain trust, webpage-to-Markdown. Sold via RapidAPI and Polar.</p><div class="tag-row"><span class="status"><i></i>Live</span><span class="tag hot">Cloudflare Workers</span><span class="tag">x402 · USDC</span><span class="tag">MCP</span></div></div><a class="work-link" href="https://api.omnilert.tech" target="_blank" rel="noopener">api.omnilert.tech ↗</a></article>
+      <article class="work-row"><span class="work-idx">02</span><div><h3>MCP Trust Ledger &amp; mcp-lock</h3><p>Public trust directory for MCP servers with live conformance and schema-drift badges. 56 verified servers, 720 tools pinned. CLI published on npm.</p><div class="tag-row"><span class="status"><i></i>Published on npm</span><span class="tag hot">npm · mcp-lock</span><span class="tag">Trust badges</span><span class="tag">Cloudflare</span></div></div><a class="work-link" href="https://github.com/omnilertlab/mcp-lock" target="_blank" rel="noopener">github.com/omnilertlab/mcp-lock ↗</a></article>
+      <article class="work-row"><span class="work-idx">03</span><div><h3>Game-Server Studio</h3><p>Minecraft Paper and Folia plugins plus FiveM tooling: FoliaShop Pro, FoliaShop Lite, QBX Toolkit. Live Polar checkouts and storefronts.</p><div class="tag-row"><span class="status"><i></i>Live checkouts</span><span class="tag hot">Paper · Folia</span><span class="tag">FiveM · QBX</span><span class="tag">Polar</span></div></div><a class="work-link" href="https://games.omnilert.tech" target="_blank" rel="noopener">games.omnilert.tech ↗</a></article>
+      <article class="work-row"><span class="work-idx">04</span><div><h3>SplitCraft for Framer</h3><p>Zero-flicker, cookie-free native A/B testing, conversion funnels, and UTM personalisation for Framer. One-time licences via Polar.</p><div class="tag-row"><span class="status"><i></i>Live, Marketplace pending</span><span class="tag hot">Framer Plugin</span><span class="tag">A/B Testing</span><span class="tag">CRO</span></div></div><a class="work-link" href="https://github.com/omnilertlab/framer-splitcraft" target="_blank" rel="noopener">framer-splitcraft ↗</a></article>
+      <article class="work-row"><span class="work-idx">05</span><div><h3>Camber, EU Compliance</h3><p>Continuous technical-baseline monitoring for the EAA, CRA, and EU AI Act: WCAG scans, exploited-vulnerability watch, AI-disclosure detection.</p><div class="tag-row"><span class="status"><i></i>Live</span><span class="tag hot">EAA · CRA · AI Act</span><span class="tag">WCAG 2.2 AA</span><span class="tag">Postmark</span></div></div><a class="work-link" href="https://camber.omnilert.tech" target="_blank" rel="noopener">camber.omnilert.tech ↗</a></article>
+      <article class="work-row"><span class="work-idx">06</span><div><h3>PulseKeep &amp; ChargeShield</h3><p>Whop apps for member activation, verified wins, and revenue-at-risk and 3DS rescue, plus a storefront of dispute frameworks and legal packs.</p><div class="tag-row"><span class="status review"><i></i>In review at Whop</span><span class="tag hot">Whop</span><span class="tag">Cloudflare D1</span><span class="tag">Payments</span></div></div><a class="work-link" href="https://whop.com/omnilert-lab/" target="_blank" rel="noopener">whop.com/omnilert-lab ↗</a></article>
     </div>
   </section>
+  </div>
 
   <section class="section" id="skills">
     <div class="reveal">
@@ -270,7 +289,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px;margin-top:90px}
 
 <footer>
   <div class="foot">
-    <span>© 2026 Mehrshad Hamavandy, London, United Kingdom</span>
+    <span>© 2026 Mehrshad Hamavandy, London, United Kingdom · 51.5074° N, 0.1278° W</span>
     <span>Founder, <a href="https://omnilert.tech" target="_blank" rel="noopener">OmniLertLab</a></span>
     <span><a href="https://www.linkedin.com/in/mehrshud/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/omnilertlab" target="_blank" rel="noopener">GitHub</a> · <a href="mailto:hi@omnilert.tech">hi@omnilert.tech</a></span>
   </div>
