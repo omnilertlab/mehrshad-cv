@@ -337,11 +337,11 @@ try {
   if (innerWidth < 900) { group.position.x = 0; group.position.z = -2; camera.position.z = 11; }
 } catch(e) { container.style.background = 'radial-gradient(600px 400px at 75% 30%, rgba(16,185,129,.18), transparent)'; }
 }
+// The 3D engine starts on first interaction only, so it never blocks
+// first paint or input. Any mouse move, scroll, touch, or key starts it.
 let started3D = false;
 const start3D = () => { if (started3D) return; started3D = true; init3D(); };
-['pointermove','pointerdown','touchstart','scroll','keydown'].forEach(ev => addEventListener(ev, start3D, {once:true, passive:true}));
-if (document.readyState === 'complete') { setTimeout(start3D, 12000); }
-else { addEventListener('load', () => setTimeout(start3D, 12000), {once:true}); }
+['pointermove','pointerdown','touchstart','scroll','wheel','keydown'].forEach(ev => addEventListener(ev, start3D, {once:true, passive:true}));
 </script>
 <script>
 // Reveal on scroll: guides reading order, sections settle as they enter
