@@ -58,6 +58,14 @@ header.scrolled{box-shadow:0 12px 40px rgba(0,0,0,.45)}
 .nav-links a:hover{color:var(--text)}
 .nav-links a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--emerald);border-radius:99px;transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
 .nav-links a:hover::after{transform:scaleX(1)}
+.nav-links a.active{color:var(--text)}
+.nav-links a.active::after{transform:scaleX(1)}
+#constellation{position:fixed;inset:0;z-index:1;pointer-events:none;transition:opacity .6s ease}
+.node-chip{position:absolute;left:0;top:0;display:inline-flex;align-items:center;gap:7px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text);background:rgba(11,13,18,.72);border:1px solid var(--line);border-radius:99px;padding:6px 11px;pointer-events:auto;white-space:nowrap;backdrop-filter:blur(6px);transition:border-color .2s ease,background .2s ease;will-change:transform}
+.node-chip i{width:6px;height:6px;border-radius:50%;background:var(--emerald2);flex:none}
+.node-chip:hover,.node-chip:focus-visible{border-color:rgba(16,185,129,.65);background:rgba(16,185,129,.14)}
+@media(max-width:900px){#constellation{display:none}}
+.work-row:target{background:rgba(16,185,129,.08);box-shadow:inset 2px 0 0 var(--emerald)}
 .nav-cta{font-size:13px;font-weight:600;border:1px solid var(--emerald);color:var(--emerald2);padding:11px 18px;border-radius:10px;transition:.25s}
 .nav-cta:hover{background:var(--emerald);color:#04120c}
 .menu-btn{display:none;flex-direction:column;gap:5px;background:none;border:1px solid var(--line);border-radius:12px;padding:14px;cursor:pointer}
@@ -84,7 +92,7 @@ section{max-width:1180px;margin:0 auto;padding:0 24px}
 .hero-sub{font-size:clamp(18px,2.4vw,24px);color:var(--muted);max-width:640px;line-height:1.55;margin-top:18px;animation:heroIn 1s .12s cubic-bezier(.2,.7,.2,1) both}
 .hero-sub b{color:var(--text);font-weight:600}
 .hero-actions{display:flex;gap:14px;margin-top:36px;flex-wrap:wrap;animation:heroIn 1s .24s cubic-bezier(.2,.7,.2,1) both}
-.btn{display:inline-flex;align-items:center;gap:9px;padding:15px 26px;border-radius:12px;font-weight:600;font-size:15px;transition:.25s;border:1px solid transparent}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:15px 26px;border-radius:12px;font-weight:600;font-size:15px;font-family:inherit;cursor:pointer;transition:.25s;border:1px solid transparent}
 .btn-primary{background:var(--emerald);color:#04120c;box-shadow:0 6px 24px rgba(0,0,0,.35)}
 .btn-primary:hover{background:var(--emerald2);transform:translateY(-2px)}
 .btn-ghost{border-color:var(--line);color:var(--text);background:rgba(255,255,255,.03)}
@@ -168,6 +176,14 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px;margin-top:90px}
 <a class="skip-link" href="#about">Skip to content</a>
 <div class="progress" id="progress" aria-hidden="true"></div>
 <div id="bg3d" aria-hidden="true"></div>
+<nav id="constellation" aria-label="OmniLertLab products">
+  <a class="node-chip" href="#work-edge"><i></i>Edge API</a>
+  <a class="node-chip" href="#work-ledger"><i></i>mcp-lock</a>
+  <a class="node-chip" href="#work-games"><i></i>Game Studio</a>
+  <a class="node-chip" href="#work-splitcraft"><i></i>SplitCraft</a>
+  <a class="node-chip" href="#work-camber"><i></i>Camber</a>
+  <a class="node-chip" href="#work-whop"><i></i>PulseKeep</a>
+</nav>
 <div class="grain" aria-hidden="true"></div>
 <div class="orb" aria-hidden="true"></div>
 
@@ -248,12 +264,12 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px;margin-top:90px}
       <p class="section-desc">Six live products from OmniLertLab, each deployed and documented with a public storefront or repository.</p>
     </div>
     <div class="work-list reveal">
-      <article class="work-row"><span class="work-idx">01</span><div><h3>Edge API &amp; MCP Factory</h3><p>Fast developer APIs on Cloudflare Workers: compliance and sanctions screening, VAT and IBAN validation, email and domain trust, webpage-to-Markdown. Sold via RapidAPI and Polar.</p><div class="tag-row"><span class="status"><i></i>Live</span><span class="tag hot">Cloudflare Workers</span><span class="tag">x402 · USDC</span><span class="tag">MCP</span></div></div><a class="work-link" href="https://api.omnilert.tech" target="_blank" rel="noopener">api.omnilert.tech ↗</a></article>
-      <article class="work-row"><span class="work-idx">02</span><div><h3>MCP Trust Ledger &amp; mcp-lock</h3><p>Public trust directory for MCP servers with live conformance and schema-drift badges. 56 verified servers, 720 tools pinned. CLI published on npm.</p><div class="tag-row"><span class="status"><i></i>Published on npm</span><span class="tag hot">npm · mcp-lock</span><span class="tag">Trust badges</span><span class="tag">Cloudflare</span></div></div><a class="work-link" href="https://github.com/omnilertlab/mcp-lock" target="_blank" rel="noopener">github.com/omnilertlab/mcp-lock ↗</a></article>
-      <article class="work-row"><span class="work-idx">03</span><div><h3>Game-Server Studio</h3><p>Minecraft Paper and Folia plugins plus FiveM tooling: FoliaShop Pro, FoliaShop Lite, QBX Toolkit. Live Polar checkouts and storefronts.</p><div class="tag-row"><span class="status"><i></i>Live checkouts</span><span class="tag hot">Paper · Folia</span><span class="tag">FiveM · QBX</span><span class="tag">Polar</span></div></div><a class="work-link" href="https://games.omnilert.tech" target="_blank" rel="noopener">games.omnilert.tech ↗</a></article>
-      <article class="work-row"><span class="work-idx">04</span><div><h3>SplitCraft for Framer</h3><p>Zero-flicker, cookie-free native A/B testing, conversion funnels, and UTM personalisation for Framer. One-time licences via Polar.</p><div class="tag-row"><span class="status"><i></i>Live, Marketplace pending</span><span class="tag hot">Framer Plugin</span><span class="tag">A/B Testing</span><span class="tag">CRO</span></div></div><a class="work-link" href="https://github.com/omnilertlab/framer-splitcraft" target="_blank" rel="noopener">framer-splitcraft ↗</a></article>
-      <article class="work-row"><span class="work-idx">05</span><div><h3>Camber, EU Compliance</h3><p>Continuous technical-baseline monitoring for the EAA, CRA, and EU AI Act: WCAG scans, exploited-vulnerability watch, AI-disclosure detection.</p><div class="tag-row"><span class="status"><i></i>Live</span><span class="tag hot">EAA · CRA · AI Act</span><span class="tag">WCAG 2.2 AA</span><span class="tag">Postmark</span></div></div><a class="work-link" href="https://camber.omnilert.tech" target="_blank" rel="noopener">camber.omnilert.tech ↗</a></article>
-      <article class="work-row"><span class="work-idx">06</span><div><h3>PulseKeep &amp; ChargeShield</h3><p>Whop apps for member activation, verified wins, and revenue-at-risk and 3DS rescue, plus a storefront of dispute frameworks and legal packs.</p><div class="tag-row"><span class="status review"><i></i>In review at Whop</span><span class="tag hot">Whop</span><span class="tag">Cloudflare D1</span><span class="tag">Payments</span></div></div><a class="work-link" href="https://whop.com/omnilert-lab/" target="_blank" rel="noopener">whop.com/omnilert-lab ↗</a></article>
+      <article class="work-row" id="work-edge"><span class="work-idx">01</span><div><h3>Edge API &amp; MCP Factory</h3><p>Fast developer APIs on Cloudflare Workers: compliance and sanctions screening, VAT and IBAN validation, email and domain trust, webpage-to-Markdown. Sold via RapidAPI and Polar.</p><div class="tag-row"><span class="status"><i></i>Live</span><span class="tag hot">Cloudflare Workers</span><span class="tag">x402 · USDC</span><span class="tag">MCP</span></div></div><a class="work-link" href="https://api.omnilert.tech" target="_blank" rel="noopener">api.omnilert.tech ↗</a></article>
+      <article class="work-row" id="work-ledger"><span class="work-idx">02</span><div><h3>MCP Trust Ledger &amp; mcp-lock</h3><p>Public trust directory for MCP servers with live conformance and schema-drift badges. 56 verified servers, 720 tools pinned. CLI published on npm.</p><div class="tag-row"><span class="status"><i></i>Published on npm</span><span class="tag hot">npm · mcp-lock</span><span class="tag">Trust badges</span><span class="tag">Cloudflare</span></div></div><a class="work-link" href="https://github.com/omnilertlab/mcp-lock" target="_blank" rel="noopener">github.com/omnilertlab/mcp-lock ↗</a></article>
+      <article class="work-row" id="work-games"><span class="work-idx">03</span><div><h3>Game-Server Studio</h3><p>Minecraft Paper and Folia plugins plus FiveM tooling: FoliaShop Pro, FoliaShop Lite, QBX Toolkit. Live Polar checkouts and storefronts.</p><div class="tag-row"><span class="status"><i></i>Live checkouts</span><span class="tag hot">Paper · Folia</span><span class="tag">FiveM · QBX</span><span class="tag">Polar</span></div></div><a class="work-link" href="https://games.omnilert.tech" target="_blank" rel="noopener">games.omnilert.tech ↗</a></article>
+      <article class="work-row" id="work-splitcraft"><span class="work-idx">04</span><div><h3>SplitCraft for Framer</h3><p>Zero-flicker, cookie-free native A/B testing, conversion funnels, and UTM personalisation for Framer. One-time licences via Polar.</p><div class="tag-row"><span class="status"><i></i>Live, Marketplace pending</span><span class="tag hot">Framer Plugin</span><span class="tag">A/B Testing</span><span class="tag">CRO</span></div></div><a class="work-link" href="https://github.com/omnilertlab/framer-splitcraft" target="_blank" rel="noopener">framer-splitcraft ↗</a></article>
+      <article class="work-row" id="work-camber"><span class="work-idx">05</span><div><h3>Camber, EU Compliance</h3><p>Continuous technical-baseline monitoring for the EAA, CRA, and EU AI Act: WCAG scans, exploited-vulnerability watch, AI-disclosure detection.</p><div class="tag-row"><span class="status"><i></i>Live</span><span class="tag hot">EAA · CRA · AI Act</span><span class="tag">WCAG 2.2 AA</span><span class="tag">Postmark</span></div></div><a class="work-link" href="https://camber.omnilert.tech" target="_blank" rel="noopener">camber.omnilert.tech ↗</a></article>
+      <article class="work-row" id="work-whop"><span class="work-idx">06</span><div><h3>PulseKeep &amp; ChargeShield</h3><p>Whop apps for member activation, verified wins, and revenue-at-risk and 3DS rescue, plus a storefront of dispute frameworks and legal packs.</p><div class="tag-row"><span class="status review"><i></i>In review at Whop</span><span class="tag hot">Whop</span><span class="tag">Cloudflare D1</span><span class="tag">Payments</span></div></div><a class="work-link" href="https://whop.com/omnilert-lab/" target="_blank" rel="noopener">whop.com/omnilert-lab ↗</a></article>
     </div>
   </section>
   </div>
@@ -278,6 +294,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px;margin-top:90px}
       <p>Available for collaborations, freelance builds, and partnerships through OmniLertLab. Email is fastest. You can also find me on GitHub and LinkedIn.</p>
       <div class="contact-links">
         <a class="btn btn-primary" href="mailto:hi@omnilert.tech">hi@omnilert.tech</a>
+        <button class="btn btn-ghost" id="copyEmail" type="button">Copy email</button>
         <a class="btn btn-ghost" href="https://www.linkedin.com/in/mehrshud/" target="_blank" rel="noopener">LinkedIn</a>
         <a class="btn btn-ghost" href="https://github.com/omnilertlab" target="_blank" rel="noopener">GitHub</a>
         <a class="btn btn-ghost" href="https://omnilert.tech" target="_blank" rel="noopener">omnilert.tech</a>
@@ -325,7 +342,15 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px;margin-top:90px}
   addEventListener('scroll',function(){scrollYv=scrollY;},{passive:true});
   var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
   var heroVisible=true;
-  new IntersectionObserver(function(es){heroVisible=es[0].isIntersecting;container.style.opacity=heroVisible?'1':'0';}).observe(document.querySelector('.hero'));
+  var constellation=document.getElementById('constellation');
+  var chips=constellation?Array.prototype.slice.call(constellation.children):[];
+  new IntersectionObserver(function(es){heroVisible=es[0].isIntersecting;container.style.opacity=heroVisible?'1':'0';if(constellation){constellation.style.opacity=heroVisible?'1':'0';constellation.style.pointerEvents=heroVisible?'':'none';}}).observe(document.querySelector('.hero'));
+  // Six real products orbiting the core: the shape is the ecosystem map.
+  // Inner ring: Edge API, mcp-lock, Game Studio. Outer: SplitCraft, Camber, PulseKeep.
+  var nodes=[
+    {ring:0,phase:0.4},{ring:0,phase:2.5},{ring:0,phase:4.6},
+    {ring:1,phase:1.4},{ring:1,phase:3.5},{ring:1,phase:5.6}
+  ];
   function rot(p,ax,ay,az){var x=p[0],y=p[1],z=p[2],c,s;
     c=Math.cos(ay);s=Math.sin(ay);var x1=x*c+z*s,z1=-x*s+z*c;
     c=Math.cos(ax);s=Math.sin(ax);var y1=y*c-z1*s,z2=y*s+z1*c;
@@ -354,6 +379,33 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px;margin-top:90px}
     ring(1.38,.42+time*.05,'rgba(52,211,153,.30)');
     ring(1.62,-.30-time*.04,'rgba(255,255,255,.13)');
     function ring(scale,tilt,color){ctx.strokeStyle=color;ctx.lineWidth=1;ctx.beginPath();for(var i=0;i<=90;i++){var a=i/90*Math.PI*2;var p=[Math.cos(a),Math.sin(a)*Math.cos(tilt),Math.sin(a)*Math.sin(tilt)];var q=proj(p,scale);if(i===0)ctx.moveTo(q[0],q[1]);else ctx.lineTo(q[0],q[1]);}ctx.stroke();}
+    // Product nodes: glowing point on its orbit, faint link to the core,
+    // a signal pulse travelling outward, and the HTML chip riding on top.
+    var ringCfg=[{scale:1.38,tilt:.42+time*.05,speed:.055},{scale:1.62,tilt:-.30-time*.04,speed:-.042}];
+    var showChips=W>900&&chips.length===nodes.length;
+    nodes.forEach(function(n,idx){
+      var cfg=ringCfg[n.ring];
+      var a=n.phase+time*cfg.speed;
+      var p=[Math.cos(a),Math.sin(a)*Math.cos(cfg.tilt),Math.sin(a)*Math.sin(cfg.tilt)];
+      var q=proj(p,cfg.scale);
+      var depth=(q[2]+1.6)/3.2; // 0 far, 1 near
+      ctx.strokeStyle='rgba(16,185,129,'+(0.05+depth*0.13).toFixed(3)+')';
+      ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(q[0],q[1]);ctx.stroke();
+      var pulse=((time*.35+idx*.17)%1);
+      ctx.fillStyle='rgba(52,211,153,'+(0.75*(1-pulse)).toFixed(3)+')';
+      ctx.beginPath();ctx.arc(cx+(q[0]-cx)*pulse,cy+(q[1]-cy)*pulse,1.6,0,Math.PI*2);ctx.fill();
+      var r=2.6+depth*2.2;
+      ctx.fillStyle='rgba(52,211,153,.22)';
+      ctx.beginPath();ctx.arc(q[0],q[1],r*2.6,0,Math.PI*2);ctx.fill();
+      ctx.fillStyle='#34D399';
+      ctx.beginPath();ctx.arc(q[0],q[1],r,0,Math.PI*2);ctx.fill();
+      if(showChips){
+        var chip=chips[idx];
+        chip.style.transform='translate('+q[0].toFixed(1)+'px,'+q[1].toFixed(1)+'px) translate(-50%,-170%) scale('+(0.88+depth*0.16).toFixed(3)+')';
+        chip.style.opacity=(0.45+depth*0.55).toFixed(2);
+        chip.style.zIndex=depth>0.5?'2':'1';
+      }
+    });
   }
   requestAnimationFrame(frame);
 })();
@@ -391,6 +443,28 @@ menuBtn.addEventListener('click',()=>{
 });
 mobileMenu.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));
 addEventListener('keydown',e=>{ if(e.key==='Escape') closeMenu(); });
+// Scrollspy: the nav shows where you are in the story
+const spyLinks={};
+document.querySelectorAll('.nav-links a').forEach(a=>spyLinks[a.getAttribute('href').slice(1)]=a);
+const spy=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){
+    Object.values(spyLinks).forEach(a=>a.classList.remove('active'));
+    const link=spyLinks[e.target.id];
+    if(link) link.classList.add('active');
+  }
+}),{rootMargin:'-38% 0px -55% 0px'});
+['about','experience','work','skills','contact'].forEach(id=>{ const s=document.getElementById(id); if(s) spy.observe(s); });
+// Copy email with feedback, for visitors without a mail client set up
+const copyBtn=document.getElementById('copyEmail');
+if(copyBtn) copyBtn.addEventListener('click',async()=>{
+  try{
+    await navigator.clipboard.writeText('hi@omnilert.tech');
+    copyBtn.textContent='Copied';
+  }catch(err){
+    copyBtn.textContent='hi@omnilert.tech';
+  }
+  setTimeout(()=>copyBtn.textContent='Copy email',1800);
+});
 </script>
 </body>
 </html>
