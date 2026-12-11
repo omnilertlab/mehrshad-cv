@@ -42,7 +42,7 @@ img{max-width:100%}
 :focus-visible{outline:2px solid var(--emerald2);outline-offset:3px;border-radius:6px}
 .skip-link{position:fixed;top:-60px;left:16px;z-index:100;background:var(--emerald);color:#04120c;font-weight:600;font-size:14px;padding:12px 18px;border-radius:10px;transition:top .2s}
 .skip-link:focus{top:14px}
-#bg3d{position:fixed;inset:0;z-index:0;pointer-events:none}
+#bg3d{position:fixed;inset:0;z-index:0;pointer-events:none;transition:opacity .6s ease}
 #bg3d canvas{display:block}
 .grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E")}
 .orb{position:fixed;width:640px;height:640px;border-radius:50%;z-index:0;pointer-events:none;background:radial-gradient(circle,rgba(16,185,129,.16),transparent 65%);top:-180px;right:-160px}
@@ -79,7 +79,8 @@ section{max-width:1180px;margin:0 auto;padding:0 24px}
 .hero h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(52px,9vw,108px);line-height:.95;letter-spacing:-.03em;margin:26px 0 8px;font-weight:700;animation:heroIn 1s cubic-bezier(.2,.7,.2,1) both}
 .hero h1 .stroke{color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.75)}
 .hero h1 .em{color:var(--emerald2)}
-.hero h1 .serif{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.01em;color:var(--text)}
+.serif{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.01em}
+.hero h1 .serif{color:var(--text)}
 .hero-sub{font-size:clamp(18px,2.4vw,24px);color:var(--muted);max-width:640px;line-height:1.55;margin-top:18px;animation:heroIn 1s .12s cubic-bezier(.2,.7,.2,1) both}
 .hero-sub b{color:var(--text);font-weight:600}
 .hero-actions{display:flex;gap:14px;margin-top:36px;flex-wrap:wrap;animation:heroIn 1s .24s cubic-bezier(.2,.7,.2,1) both}
@@ -113,7 +114,7 @@ section{max-width:1180px;margin:0 auto;padding:0 24px}
 .stat{border-top:2px solid var(--line);padding-top:18px}
 .stat strong{font-family:'Space Grotesk',sans-serif;font-size:34px;display:block}
 .stat strong .count{color:var(--emerald2)}
-.stat span{color:var(--muted);font-size:13px;line-height:1.5;display:block;margin-top:6px}
+.stat>span{color:var(--muted);font-size:13px;line-height:1.5;display:block;margin-top:6px}
 .timeline{position:relative;padding-left:28px;border-left:1px solid var(--line)}
 .tl-item{position:relative;padding-bottom:44px}
 .tl-item:last-child{padding-bottom:8px}
@@ -273,7 +274,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px;margin-top:90px}
   <section class="section contact" id="contact">
     <div class="reveal">
       <div class="section-head"><span class="section-num">05 /</span><h2>Contact</h2></div>
-      <h2>Let's build something<br>that ships.</h2>
+      <h2>Let's build something<br>that <span class="serif">ships.</span></h2>
       <p>Available for collaborations, freelance builds, and partnerships through OmniLertLab. Email is fastest. You can also find me on GitHub and LinkedIn.</p>
       <div class="contact-links">
         <a class="btn btn-primary" href="mailto:hi@omnilert.tech">hi@omnilert.tech</a>
@@ -324,7 +325,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px;margin-top:90px}
   addEventListener('scroll',function(){scrollYv=scrollY;},{passive:true});
   var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
   var heroVisible=true;
-  new IntersectionObserver(function(es){heroVisible=es[0].isIntersecting;}).observe(document.querySelector('.hero'));
+  new IntersectionObserver(function(es){heroVisible=es[0].isIntersecting;container.style.opacity=heroVisible?'1':'0';}).observe(document.querySelector('.hero'));
   function rot(p,ax,ay,az){var x=p[0],y=p[1],z=p[2],c,s;
     c=Math.cos(ay);s=Math.sin(ay);var x1=x*c+z*s,z1=-x*s+z*c;
     c=Math.cos(ax);s=Math.sin(ax);var y1=y*c-z1*s,z2=y*s+z1*c;
