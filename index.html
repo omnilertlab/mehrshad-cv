@@ -115,11 +115,50 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px;margin-top:90px}
 .foot a:hover{color:var(--text)}
 .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
 .reveal.in{opacity:1;transform:none}
+/* --- v2 motion layer --- */
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--emerald),var(--emerald2));z-index:60;box-shadow:0 0 12px var(--glow)}
+header.scrolled{box-shadow:0 12px 40px rgba(0,0,0,.45)}
+.hero h1{animation:heroIn 1s cubic-bezier(.2,.7,.2,1) both}
+.hero-sub{animation:heroIn 1s .12s cubic-bezier(.2,.7,.2,1) both}
+.hero-actions{animation:heroIn 1s .24s cubic-bezier(.2,.7,.2,1) both}
+.hero-meta{animation:heroIn 1s .36s cubic-bezier(.2,.7,.2,1) both}
+@keyframes heroIn{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+.hero h1 .em{background:linear-gradient(90deg,#34D399,#10B981,#A7F3D0,#34D399);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;animation:shimmer 5s linear infinite}
+@keyframes shimmer{to{background-position:200% 0}}
+.aurora{position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none;opacity:.5;z-index:0}
+.aurora.a1{width:380px;height:380px;background:rgba(16,185,129,.35);top:8%;right:6%;animation:drift 14s ease-in-out infinite alternate}
+.aurora.a2{width:300px;height:300px;background:rgba(52,211,153,.22);bottom:12%;left:38%;animation:drift 18s ease-in-out infinite alternate-reverse}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(-40px,30px) scale(1.15)}}
+.hero-float{position:absolute;right:24px;top:30%;display:flex;flex-direction:column;gap:14px;z-index:4}
+.float-chip{background:rgba(18,21,28,.78);border:1px solid var(--line);backdrop-filter:blur(8px);border-radius:16px;padding:13px 16px;font-size:13px;box-shadow:0 12px 32px rgba(0,0,0,.4);animation:floaty 5s ease-in-out infinite}
+.float-chip:nth-child(2){animation-delay:1.2s}
+.float-chip:nth-child(3){animation-delay:2.4s}
+.float-chip b{color:var(--emerald2);display:block;font-family:'Space Grotesk',sans-serif;font-size:15px}
+.float-chip span{color:var(--muted);font-size:12px}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.card{position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(16,185,129,.16),transparent 65%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover::before{opacity:1}
+.skill .bar i{width:0;transition:width 1.4s cubic-bezier(.2,.7,.2,1)}
+.marquee:hover span{animation-play-state:paused}
+.photo-wrap img{transition:transform .5s ease,filter .5s ease}
+.photo-wrap:hover img{transform:scale(1.02);filter:saturate(1.05)}
+.photo-wrap::before{content:"";position:absolute;inset:0;border-radius:24px;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.18) 50%,transparent 60%);background-size:250% 100%;background-position:120% 0;transition:background-position 1s ease;z-index:1;pointer-events:none}
+.photo-wrap:hover::before{background-position:-120% 0}
+.to-top{position:fixed;right:22px;bottom:22px;z-index:55;width:48px;height:48px;border-radius:50%;border:1px solid var(--emerald);background:rgba(11,13,18,.85);color:var(--emerald2);font-size:18px;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(10px);transition:.3s;backdrop-filter:blur(8px)}
+.to-top.show{opacity:1;pointer-events:auto;transform:none}
+.to-top:hover{background:var(--emerald);color:#04120c}
+.section-head h2{position:relative}
+.section-head h2::after{content:"";position:absolute;left:0;bottom:-8px;height:3px;width:56px;background:linear-gradient(90deg,var(--emerald),transparent);border-radius:99px}
+.btn{will-change:transform}
+@media(max-width:900px){.hero-float{display:none}.aurora.a1{width:260px;height:260px}}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 @media(max-width:900px){.about-grid{grid-template-columns:1fr;gap:32px}.cards{grid-template-columns:1fr 1fr}.skills-grid{grid-template-columns:1fr 1fr}.nav-links{display:none}}
 @media(max-width:600px){.cards{grid-template-columns:1fr}.skills-grid{grid-template-columns:1fr}.stat-row{grid-template-columns:1fr}.contact-box{padding:40px 22px}.hero{padding-top:110px}}
 </style>
 </head>
 <body>
+<div class="progress" id="progress"></div>
 <div id="bg3d"></div>
 <div class="grain"></div>
 <div class="glow-orb orb1"></div>
@@ -138,6 +177,8 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px;margin-top:90px}
 
 <main id="top">
   <section class="hero">
+    <div class="aurora a1"></div>
+    <div class="aurora a2"></div>
     <p class="eyebrow">London · Full-Stack · Cisco Wireless &amp; Security</p>
     <h1>Mehrshad<br><span class="stroke">Hamavandy</span><br><span class="em">Builds things<br>that ship.</span></h1>
     <p class="hero-sub">Full-Stack Developer &amp; Cisco Wireless and Security Specialist. <b>Founder at OmniLertLab</b> — fast developer APIs, MCP trust infrastructure, and game-server software, built autonomously and sold worldwide.</p>
@@ -151,6 +192,11 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px;margin-top:90px}
       <span class="pill">London, United Kingdom</span>
       <span class="pill">12 certifications</span>
       <span class="pill">omnilert.tech</span>
+    </div>
+    <div class="hero-float">
+      <div class="float-chip"><b>🚀 Founder</b><span>OmniLertLab · since Sep 2026</span></div>
+      <div class="float-chip"><b>🛡️ Cisco Certified</b><span>Wireless &amp; Security · CCNA / CCNP</span></div>
+      <div class="float-chip"><b>⚡ 9 Live Actors</b><span>Apify Store · in production</span></div>
     </div>
     <div class="scroll-hint"><span></span>SCROLL</div>
   </section>
@@ -170,9 +216,9 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px;margin-top:90px}
         <p>OmniLertLab is my autonomous intelligence studio: <b>fast developer APIs, remote MCP servers, Apify data Actors, and Minecraft / FiveM game-server software</b> — designed, built, and operated with AI agents, and sold on open marketplaces. No hype, no vapourware: live products, live checkouts, real numbers.</p>
         <p>What I care about: systems that are <b>fast, verifiable, and compounding</b> — infrastructure you can measure, software that pays for itself, and work that ships.</p>
         <div class="stat-row">
-          <div class="stat"><strong>10+ yrs</strong><span>Building for the web &amp; networks, 2015 → today</span></div>
-          <div class="stat"><strong>9</strong><span>Live Apify Actors in production</span></div>
-          <div class="stat"><strong>51</strong><span>MCP servers verified in the Trust Ledger</span></div>
+          <div class="stat"><strong><span class="count" data-count="10" data-suffix="+">0</span> yrs</strong><span>Building for the web &amp; networks, 2015 → today</span></div>
+          <div class="stat"><strong><span class="count" data-count="9">0</span></strong><span>Live Apify Actors in production</span></div>
+          <div class="stat"><strong><span class="count" data-count="51">0</span></strong><span>MCP servers verified in the Trust Ledger</span></div>
         </div>
       </div>
     </div>
@@ -215,10 +261,10 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px;margin-top:90px}
       <p class="section-desc">Top skills from my LinkedIn profile — backed by 12 certifications, including CCNA / CCNP-level Cisco wireless and security work.</p>
     </div>
     <div class="skills-grid reveal">
-      <div class="skill"><h4>Full-Stack Development</h4><div class="bar"><i style="width:94%"></i></div><p>End-to-end web products — Next.js, APIs, workers, storefronts, and checkouts.</p></div>
-      <div class="skill"><h4>Cisco Wireless &amp; Security</h4><div class="bar"><i style="width:92%"></i></div><p>Enterprise wireless design, security, CCNA / CCNP-level networking.</p></div>
-      <div class="skill"><h4>JavaScript / TypeScript</h4><div class="bar"><i style="width:90%"></i></div><p>The language of everything I ship — front-end, APIs, workers, and plugins.</p></div>
-      <div class="skill"><h4>Cloudflare &amp; Edge</h4><div class="bar"><i style="width:88%"></i></div><p>Workers, D1, R2, and edge APIs running at $0 on the free tier.</p></div>
+      <div class="skill"><h4>Full-Stack Development</h4><div class="bar"><i data-w="94"></i></div><p>End-to-end web products — Next.js, APIs, workers, storefronts, and checkouts.</p></div>
+      <div class="skill"><h4>Cisco Wireless &amp; Security</h4><div class="bar"><i data-w="92"></i></div><p>Enterprise wireless design, security, CCNA / CCNP-level networking.</p></div>
+      <div class="skill"><h4>JavaScript / TypeScript</h4><div class="bar"><i data-w="90"></i></div><p>The language of everything I ship — front-end, APIs, workers, and plugins.</p></div>
+      <div class="skill"><h4>Cloudflare &amp; Edge</h4><div class="bar"><i data-w="88"></i></div><p>Workers, D1, R2, and edge APIs running at $0 on the free tier.</p></div>
     </div>
   </section>
 
@@ -236,6 +282,8 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px;margin-top:90px}
     </div>
   </section>
 </main>
+
+<button class="to-top" id="toTop" aria-label="Back to top">↑</button>
 
 <footer>
   <div class="foot">
@@ -277,8 +325,9 @@ try {
   scene.add(new THREE.AmbientLight(0xffffff, .7));
   const light = new THREE.DirectionalLight(0x34d399, 2); light.position.set(5,5,5); scene.add(light);
   const light2 = new THREE.PointLight(0x10b981, 30, 20); light2.position.set(-4,-2,3); scene.add(light2);
-  let mx=0, my=0;
+  let mx=0, my=0, scrollYv=0;
   addEventListener('pointermove', e=>{ mx=(e.clientX/innerWidth-.5); my=(e.clientY/innerHeight-.5); });
+  addEventListener('scroll', ()=>{ scrollYv=scrollY; }, {passive:true});
   const clock = new THREE.Clock();
   function tick(){
     const t = clock.getElapsedTime();
@@ -287,6 +336,7 @@ try {
     ring1.rotation.z = t*.15; ring2.rotation.z = -t*.1;
     pts.rotation.y = t*.02;
     group.position.y = .4 + Math.sin(t*.7)*.22;
+    group.rotation.z = scrollYv*0.0004;
     group.rotation.y += (mx*.6 - group.rotation.y)*.04;
     group.rotation.x += (my*.4 - group.rotation.x)*.04;
     camera.position.x += (mx*.8 - camera.position.x)*.03;
@@ -315,6 +365,34 @@ document.querySelectorAll('[data-tilt]').forEach(card=>{
     card.style.transform = `perspective(900px) rotateY(${x*7}deg) rotateX(${-y*7}deg) translateY(-5px)`;
   });
   card.addEventListener('pointerleave', ()=>{ card.style.transform=''; });
+});
+// Scroll progress + header shadow + back-to-top
+const progress=document.getElementById('progress'), toTop=document.getElementById('toTop'), headerEl=document.querySelector('header');
+addEventListener('scroll',()=>{
+  const h=document.documentElement, p=h.scrollTop/(h.scrollHeight-h.clientHeight);
+  progress.style.width=(p*100)+'%';
+  headerEl.classList.toggle('scrolled', h.scrollTop>10);
+  toTop.classList.toggle('show', h.scrollTop>600);
+},{passive:true});
+toTop.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
+// Animated counters
+const cio=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting) return; cio.unobserve(e.target);
+  const el=e.target, end=+el.dataset.count, suf=el.dataset.suffix||'', t0=performance.now();
+  (function step(t){ const p=Math.min((t-t0)/1200,1); el.textContent=Math.round(end*(1-Math.pow(1-p,3)))+suf; if(p<1) requestAnimationFrame(step); })(t0);
+}),{threshold:.5});
+document.querySelectorAll('.count').forEach(c=>cio.observe(c));
+// Skill bars fill on scroll
+const bio=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.style.width=e.target.dataset.w+'%'; bio.unobserve(e.target);} }),{threshold:.4});
+document.querySelectorAll('.skill .bar i').forEach(b=>bio.observe(b));
+// Magnetic buttons
+document.querySelectorAll('.btn').forEach(btn=>{
+  btn.addEventListener('pointermove',e=>{ const r=btn.getBoundingClientRect(); btn.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.28}px)`; });
+  btn.addEventListener('pointerleave',()=>{ btn.style.transform=''; });
+});
+// Card spotlight follows cursor
+document.querySelectorAll('.card').forEach(card=>{
+  card.addEventListener('pointermove',e=>{ const r=card.getBoundingClientRect(); card.style.setProperty('--mx',(e.clientX-r.left)+'px'); card.style.setProperty('--my',(e.clientY-r.top)+'px'); });
 });
 </script>
 </body>
