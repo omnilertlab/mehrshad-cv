@@ -10,12 +10,18 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mehrshad.cv/">
 <meta property="og:image" content="https://mehrshad.cv/assets/photo.jpg">
+<meta property="og:image:width" content="400">
+<meta property="og:image:height" content="400">
+<meta property="og:image:alt" content="Mehrshad Hamavandy">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Mehrshad Hamavandy | Full-Stack Developer & Founder, OmniLertLab">
 <meta name="twitter:description" content="Building fast developer APIs, MCP trust infrastructure, and game-server software from London.">
 <meta name="twitter:image" content="https://mehrshad.cv/assets/photo.jpg">
+<meta name="twitter:image:alt" content="Mehrshad Hamavandy">
 <link rel="canonical" href="https://mehrshad.cv/">
 <link rel="icon" type="image/png" href="/assets/shield.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#0B0D12">
 <link rel="preload" href="/assets/fonts/space-grotesk-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -27,7 +33,7 @@
 <style>
 @font-face{font-family:'Space Grotesk';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/space-grotesk-700.woff2) format('woff2')}
 @font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/inter-400.woff2) format('woff2')}
-@font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/inter-500.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/inter-600.woff2) format('woff2')}
 @font-face{font-family:'Inter';font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/inter-600.woff2) format('woff2')}
 @font-face{font-family:'Inter';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/inter-700.woff2) format('woff2')}
 @font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/jetbrains-mono-400.woff2) format('woff2')}
@@ -170,7 +176,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px;margin-top:90px}
 @media(max-width:900px){.about-grid{grid-template-columns:1fr;gap:32px}.skills-grid{grid-template-columns:1fr 1fr}.nav-links{display:none}.menu-btn{display:flex}}
 @media(max-width:600px){.skills-grid{grid-template-columns:1fr}.stat-row{grid-template-columns:1fr}.hero{padding-top:110px}.nav-cta{display:none}.brand small{display:none}.work-row{grid-template-columns:1fr;gap:10px}.work-idx{padding-top:0}.work-link{padding-top:2px}}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
-.live-meta{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);opacity:0;transition:opacity .6s ease}
+.live-meta{font-family:'JetBrains Mono',monospace;font-size:11px;line-height:14px;color:var(--muted);opacity:0;transition:opacity .6s ease;flex-basis:100%;min-height:14px}
 .live-meta.on{opacity:1}
 .status.verified i{animation:pulse 2.2s ease-in-out infinite;box-shadow:0 0 0 3px rgba(52,211,153,.18)}
 .mobile-products{display:none}
@@ -194,7 +200,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px;margin-top:90px}
 .hero h1{font-size:clamp(46px,13.5vw,84px)}
 .hero-sub{font-size:16px}
 .hero-actions .btn{flex:1 1 42%;justify-content:center;min-height:52px;padding:14px 16px}
-.hero-meta{gap:8px 16px;margin-top:30px;font-size:12.5px}
+.hero-meta{gap:8px 16px;margin-top:30px;font-size:12.5px;min-height:46px;align-content:flex-start}
 .scroll-hint{display:none}
 .mobile-menu{display:flex;max-height:0;overflow:hidden;padding-top:0;padding-bottom:0;opacity:0;transition:max-height .35s ease,opacity .3s ease,padding .35s ease;border-bottom:none}
 .mobile-menu.open{max-height:420px;padding-top:8px;padding-bottom:20px;opacity:1;border-bottom:1px solid var(--line)}
