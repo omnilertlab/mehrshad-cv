@@ -1,0 +1,21 @@
+# Mehrshad Hamavandy
+
+> Full-Stack Developer and Founder at OmniLertLab, London. Developer APIs, MCP servers, and game-server software.
+
+Canonical site: https://mehrshad.cv/
+Studio: https://omnilert.tech/
+GitHub: https://github.com/omnilertlab
+LinkedIn: https://www.linkedin.com/in/mehrshud/
+
+## Flagship work
+
+- mcp-doctor (https://mcp-doctor.omnilert.tech): Local MCP config scanner for leaked secrets, dangerous permissions, tool poisoning and schema drift, scored 0-100. Install: npx @omnilertlab/mcp-doctor. Source: https://github.com/omnilertlab/mcp-doctor
+- Rattle by Example (https://rattle.omnilert.tech): Interactive guide and playground for Anthropic's Rattle verified programming language. Source: https://github.com/omnilertlab/rattle-by-example
+- OmniLertLab (https://omnilert.tech): Independent software lab building security and compliance tooling for AI agents.
+- Camber (https://camber.omnilert.tech): CRA evidence tooling for EU Cyber Resilience Act Article 14 triage.
+- Edge APIs (https://api.omnilert.tech): Compliance and validation APIs served from Cloudflare Workers.
+
+## Pages
+
+- https://mehrshad.cv/ - profile, projects and contact
+- https://mehrshad.cv/sitemap.xml
