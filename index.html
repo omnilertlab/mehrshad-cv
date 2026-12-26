@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mehrshad Hamavandy — Full-Stack &amp; Cisco Security, Founder of OmniLertLab</title>
-<meta name="description" content="Mehrshad Hamavandy, London. Full-stack developer and Cisco wireless/security specialist. Founder of OmniLertLab. Builder of mcp-doctor — 896 npm downloads a week. MCP audit £149.">
+<meta name="description" content="Mehrshad Hamavandy, London. Full-stack developer and Cisco wireless/security specialist. Founder of OmniLertLab and builder of mcp-doctor, a local MCP security scanner. Fixed-price £149 MCP audit.">
 <meta property="og:title" content="Mehrshad Hamavandy — Full-Stack & Cisco Security">
 <meta property="og:description" content="Founder of OmniLertLab. Developer tools, MCP security, edge systems. London.">
 <meta property="og:type" content="website">
@@ -15,364 +15,372 @@
 <link rel="icon" type="image/png" href="/assets/shield.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
-<meta name="theme-color" content="#0D1016">
-<link rel="preload" href="/assets/fonts/space-grotesk-700.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FAFAF7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F0F0E" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="/assets/fonts/instrument-serif-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Mehrshad Hamavandy","jobTitle":"Full-Stack Developer & Founder at OmniLertLab","url":"https://mehrshad.cv/","address":{"@type":"PostalAddress","addressLocality":"London","addressCountry":"GB"},"sameAs":["https://www.linkedin.com/in/mehrshud/","https://github.com/omnilertlab","https://omnilert.tech"],"worksFor":{"@type":"Organization","name":"OmniLertLab","url":"https://omnilert.tech"}}
+{"@context":"https://schema.org","@type":"Person","name":"Mehrshad Hamavandy","jobTitle":"Full-Stack Developer & Founder at OmniLertLab","url":"https://mehrshad.cv/","image":"https://mehrshad.cv/assets/photo.jpg","email":"mailto:hi@omnilert.tech","address":{"@type":"PostalAddress","addressLocality":"London","addressCountry":"GB"},"sameAs":["https://www.linkedin.com/in/mehrshud/","https://github.com/omnilertlab","https://omnilert.tech"],"worksFor":{"@type":"Organization","name":"OmniLertLab","url":"https://omnilert.tech"}}
 </script>
 <style>
-@font-face{font-family:'Space Grotesk';font-weight:700;font-display:swap;src:url(/assets/fonts/space-grotesk-700.woff2) format('woff2')}
+@font-face{font-family:'Instrument Serif';font-weight:400;font-style:normal;font-display:swap;src:url(/assets/fonts/instrument-serif-400.woff2) format('woff2')}
+@font-face{font-family:'Instrument Serif';font-weight:400;font-style:italic;font-display:swap;src:url(/assets/fonts/instrument-serif-italic.woff2) format('woff2')}
 @font-face{font-family:'Inter';font-weight:400;font-display:swap;src:url(/assets/fonts/inter-400.woff2) format('woff2')}
 @font-face{font-family:'Inter';font-weight:600;font-display:swap;src:url(/assets/fonts/inter-600.woff2) format('woff2')}
-@font-face{font-family:'Inter';font-weight:700;font-display:swap;src:url(/assets/fonts/inter-700.woff2) format('woff2')}
-@font-face{font-family:'JetBrains Mono';font-weight:400;font-display:swap;src:url(/assets/fonts/jetbrains-mono-400.woff2) format('woff2')}
 :root{
---canvas:#F4F5F7;--surface:#fff;--ink:#111318;--muted:#4B5563;--meta:#4B5563;--line:#D7DCE3;
---cobalt:#1344D6;--cobalt-dark:#0E35A8;--obsidian:#0D1016;--obsidian-2:#141922;--on-dark:#F4F5F7;--on-dark-muted:#A3ADBC;
---live:#0B7A53;--launch:#B45309;--dev:#64748B;--ease:cubic-bezier(.22,1,.36,1);
+--bg:#FAFAF7;--ink:#111;--soft:#55524C;--faint:#77736B;--rule:#E4E2DC;--accent:#1F3FB8;--accent-ink:#fff;
+--live:#1E7A4F;--launch:#A35A00;--dev:#77736B;
+--serif:'Instrument Serif',ui-serif,Georgia,'Times New Roman',serif;
+--sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+--ease:cubic-bezier(.22,1,.36,1)
 }
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}section{scroll-margin-top:72px}.skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:#fff;padding:10px 16px;z-index:99}.skip:focus{left:12px;top:12px}
-body{background:var(--canvas);color:var(--ink);font-family:'Inter',system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
-::selection{background:var(--cobalt);color:#fff}
-a{color:inherit}
-:focus-visible{outline:2px solid var(--cobalt);outline-offset:3px}
-.mono{font-family:'JetBrains Mono',ui-monospace,monospace}
-.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
-/* rail */
-.rail{position:sticky;top:0;z-index:50;background:var(--canvas);border-bottom:1px solid var(--line)}
-.rail-in{display:flex;align-items:center;justify-content:space-between;gap:20px;height:56px}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:700;letter-spacing:-.01em}
-.brand img{width:26px;height:26px}
-.brand small{font-family:'JetBrains Mono',monospace;font-weight:400;color:var(--meta);font-size:11px;letter-spacing:.08em}
-.rail nav{display:flex;gap:26px;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.06em}
-.rail nav a{color:var(--muted);text-decoration:none}
-.rail nav a:hover{color:var(--cobalt)}
-.rail nav a b{color:var(--cobalt);font-weight:400;margin-right:6px}
-.rail-cta{display:flex;gap:10px;align-items:center}
-.btn{white-space:nowrap;display:inline-flex;align-items:center;gap:8px;padding:11px 18px;font-size:14px;font-weight:600;text-decoration:none;border:1px solid var(--ink);transition:background .18s var(--ease),color .18s var(--ease),transform .12s var(--ease);cursor:pointer;background:transparent;font-family:inherit}
-.btn:active{transform:translateY(1px)}
-.btn.primary{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
-.btn.primary:hover{background:var(--cobalt-dark)}
-.btn.ghost:hover{background:var(--ink);color:var(--canvas)}
-.btn.small{padding:8px 14px;font-size:13px}
-.btn.on-dark{border-color:#3A4353;color:var(--on-dark)}
-.btn.on-dark:hover{background:var(--on-dark);color:var(--obsidian)}
+@media(prefers-color-scheme:dark){:root{
+--bg:#0F0F0E;--ink:#EDEBE6;--soft:#ABA79F;--faint:#8D8981;--rule:#2A2926;--accent:#9DB1FF;--accent-ink:#0F0F0E;
+--live:#5FC795;--launch:#E5A54B;--dev:#8D8981
+}}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.65 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-feature-settings:'cv11','ss01'}
+::selection{background:var(--ink);color:var(--bg)}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.2em}
+a:hover{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:var(--bg);padding:10px 16px;z-index:99}
+.skip:focus{left:12px;top:12px}
+.wrap{max-width:720px;margin:0 auto;padding:0 24px}
+section{scroll-margin-top:72px}
+.label{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.sub-label{color:var(--faint)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.email-row{display:flex;align-items:center;gap:10px;margin-top:20px;font-size:15px;color:var(--faint)}
+.email-row a{color:var(--soft);text-decoration:none}
+.email-row a:hover{color:var(--accent)}
+.email-row .text-link{padding:8px 0}
+/* nav */
+.nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(10px);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid transparent;transition:border-color .3s var(--ease)}
+.nav.scrolled{border-bottom-color:var(--rule)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+.mark{font-family:var(--serif);font-size:22px;line-height:1;text-decoration:none;letter-spacing:-.005em;white-space:nowrap}
+.nav ul{list-style:none;display:flex;gap:22px;font-size:14px}
+.nav ul a{text-decoration:none;color:var(--soft)}
+.nav ul a:hover{color:var(--ink)}
 /* hero */
-.hero{display:grid;grid-template-columns:7fr 5fr;border-left:1px solid var(--line);border-right:1px solid var(--line)}
-.hero-left{padding:72px 56px 64px 0}
-.eyebrow{padding-left:2px;font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:.14em;color:var(--meta);margin-bottom:28px}
-.eyebrow .dot{color:var(--live)}
-h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(44px,5.6vw,76px);line-height:.98;letter-spacing:-.03em;margin-bottom:28px}
-h1 .thin{color:var(--muted)}
-.lede{font-size:18px;color:var(--muted);max-width:540px;margin-bottom:14px}
-.lede b{color:var(--ink);font-weight:600}
-.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:36px;align-items:center}
-.hero-note{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--meta);margin-top:18px;letter-spacing:.04em}
-.spec{background:var(--obsidian);color:var(--on-dark);display:flex;flex-direction:column}
-.spec-head{display:flex;gap:18px;padding:26px 28px;border-bottom:1px solid #232B38;align-items:center}
-.spec-head img{width:72px;height:72px;object-fit:cover;filter:grayscale(1) contrast(1.05)}
-.spec-head h2{font-family:'Space Grotesk',sans-serif;font-size:20px;letter-spacing:-.01em;line-height:1.15}
-.spec-head p{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--on-dark-muted);letter-spacing:.1em;margin-top:6px}
-.spec-row{display:grid;grid-template-columns:118px 1fr;gap:16px;padding:18px 28px;border-bottom:1px solid #1C232F;align-items:baseline}
-.spec-row:last-child{border-bottom:none;margin-top:auto}
-.spec-row dt{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.14em;color:var(--on-dark-muted)}
-.spec-row dd{font-size:15px}
-.spec-row dd b{font-family:'Space Grotesk',sans-serif;font-size:26px;letter-spacing:-.02em}
-.spec-row dd span{color:var(--on-dark-muted);font-size:13px;display:block;margin-top:2px}
-.spec-row a{color:#6D9BFF;text-decoration:none}
-.spec-row a:hover{text-decoration:underline}
-/* sections */
-section{border-top:1px solid var(--line)}
-.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;padding:64px 0 36px;flex-wrap:wrap}
-.sec-head h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(30px,4vw,44px);letter-spacing:-.025em;line-height:1.05}
-.sec-head h2 .idx{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--cobalt);letter-spacing:.1em;display:block;margin-bottom:14px}
-.sec-head p{color:var(--muted);max-width:420px;font-size:15px}
-.filters{display:flex;gap:8px}
-.filters button{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.06em;padding:9px 16px;border:1px solid var(--line);background:var(--surface);cursor:pointer;color:var(--muted);transition:all .18s var(--ease)}
-.filters button[aria-pressed="true"]{background:var(--ink);color:var(--canvas);border-color:var(--ink)}
-.filters button:hover{border-color:var(--ink);color:var(--ink)}
-.filters button[aria-pressed="true"]:hover{color:var(--canvas)}
-/* ledger */
-.ledger{border:1px solid var(--line);background:var(--surface);margin-bottom:72px}
-.ledger-head,.ledger-row{display:grid;grid-template-columns:56px 1.2fr 150px 2fr 44px;gap:20px;align-items:center;padding:0 24px}
-.ledger-head{height:44px;border-bottom:1px solid var(--line);font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.14em;color:var(--meta)}
-.ledger-row{min-height:104px;border-bottom:1px solid var(--line);text-decoration:none;position:relative;transition:background .18s var(--ease)}
-.ledger-row:last-child{border-bottom:none}
-.ledger-row::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--cobalt);transform:scaleY(0);transition:transform .22s var(--ease)}
-.ledger-row:hover{background:#FAFBFC}
-.ledger-row:hover::before{transform:scaleY(1)}
-.ledger-row .n{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--meta)}
-.ledger-row h3{font-family:'Space Grotesk',sans-serif;font-size:21px;letter-spacing:-.015em}
-.ledger-row h3 small{display:block;font-family:'JetBrains Mono',monospace;font-weight:400;font-size:11px;color:var(--meta);letter-spacing:.06em;margin-top:5px}
-.status{font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:.05em;display:flex;align-items:center;gap:8px;white-space:nowrap}
-.status i{width:6px;height:6px;border-radius:50%;flex:none}
-.status.live i{background:var(--live)} .status.launch i{background:var(--launch)} .status.dev i{background:var(--dev)}
-.ledger-row .desc{color:var(--muted);font-size:14.5px;max-width:560px}
-.ledger-row .desc b{color:var(--ink)}
-.arrow{font-size:20px;color:var(--meta);transition:transform .18s var(--ease),color .18s}
-.ledger-row:hover .arrow{transform:translate(3px,-3px);color:var(--cobalt)}
-.ledger-row[hidden]{display:none}
-/* audit band */
-.audit{background:var(--obsidian);color:var(--on-dark)}
-.audit-in{display:grid;grid-template-columns:auto 1fr auto;gap:56px;align-items:center;padding:64px 0}
-.audit .price{font-family:'Space Grotesk',sans-serif;font-size:clamp(64px,8vw,104px);letter-spacing:-.04em;line-height:.9}
-.audit .price small{display:block;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;color:var(--on-dark-muted);margin-top:14px}
-.audit h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(26px,3.4vw,38px);letter-spacing:-.02em;margin-bottom:14px}
-.audit p{color:var(--on-dark-muted);max-width:560px;font-size:15.5px}
-.audit ul{list-style:none;margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:8px 28px;font-size:14px}
-.audit li::before{content:"— ";color:#6D9BFF}
-.audit-cta{display:flex;flex-direction:column;gap:12px;min-width:210px}
-.audit-cta .note{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--on-dark-muted);line-height:1.6}
-/* track */
-.track{display:grid;grid-template-columns:7fr 5fr;gap:0;border:1px solid var(--line);background:var(--surface);margin-bottom:72px}
-.track-col{padding:36px}
-.track-col+.track-col{border-left:1px solid var(--line);background:#FAFBFC}
-.track-col h3{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;color:var(--meta);margin-bottom:26px;font-weight:400}
-.exp{display:grid;grid-template-columns:118px 1fr;gap:20px;padding:18px 0;border-top:1px solid var(--line)}
-.exp:first-of-type{border-top:none;padding-top:0}
-.exp .when{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--meta);padding-top:3px}
-.exp h4{font-size:16.5px;font-weight:600;letter-spacing:-.01em}
-.exp p{color:var(--muted);font-size:14px;margin-top:3px}
-.big-num{font-family:'Space Grotesk',sans-serif;font-size:84px;letter-spacing:-.04em;line-height:.9}
-.big-num span{color:var(--cobalt)}
-.cert-note{color:var(--muted);font-size:14.5px;margin:14px 0 28px;max-width:340px}
-.domain{border-top:1px solid var(--line);padding:16px 0}
-.domain h4{font-size:15.5px;font-weight:600}
-.domain p{color:var(--muted);font-size:13.5px;margin-top:2px}
+.hero{padding:88px 0 72px}
+.hero-top{display:flex;align-items:center;gap:16px;margin-bottom:40px}
+.hero-top img{width:56px;height:56px;border-radius:50%;object-fit:cover;filter:grayscale(1) contrast(1.04)}
+.hero-top p{font-size:14px;color:var(--soft);line-height:1.45}
+.hero-top p b{display:block;color:var(--ink);font-weight:600}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(52px,11vw,92px);line-height:.95;letter-spacing:-.025em;margin-bottom:28px}
+h1 em{font-style:italic;color:var(--soft)}
+.lede{font-size:clamp(19px,2.6vw,21px);line-height:1.55;color:var(--soft);max-width:600px}
+.lede strong{color:var(--ink);font-weight:400}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-top:40px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;background:var(--ink);color:var(--bg);font:600 15px/1 var(--sans);text-decoration:none;border:1px solid var(--ink);cursor:pointer;transition:background .2s var(--ease),color .2s var(--ease),border-color .2s var(--ease)}
+.btn:hover{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.line{background:transparent;color:var(--ink);border-color:var(--rule)}
+.btn.line:hover{border-color:var(--ink);color:var(--ink);background:transparent}
+.text-link{font-size:15px;color:var(--soft);background:none;border:0;font-family:inherit;cursor:pointer;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:.25em;padding:12px 0}
+.text-link:hover{color:var(--ink);text-decoration-color:currentColor}
+/* facts */
+.facts{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.facts div{padding:24px 0 22px}
+.facts div+div{padding-left:20px;border-left:1px solid var(--rule)}
+.facts dt{font-family:var(--serif);font-size:clamp(36px,7vw,48px);line-height:1;letter-spacing:-.02em}
+.facts dd{font-size:13.5px;color:var(--soft);margin-top:8px;line-height:1.4;padding-right:8px}
+/* section heads */
+.sec{padding:96px 0 0}
+.sec-head{margin-bottom:36px}
+.sec-head h2{font-family:var(--serif);font-weight:400;font-size:clamp(36px,6vw,48px);line-height:1.05;letter-spacing:-.02em;margin-top:12px}
+.sec-head h2 em{font-style:italic;color:var(--soft)}
+.sec-head p{color:var(--soft);margin-top:14px;max-width:560px}
+/* work list */
+.work{list-style:none;border-top:1px solid var(--rule)}
+.work li{border-bottom:1px solid var(--rule)}
+.work a{display:grid;grid-template-columns:1fr auto;gap:6px 24px;padding:24px 0;text-decoration:none;transition:padding .25s var(--ease)}
+.work a:hover{color:inherit}
+.work h3{font-family:var(--serif);font-weight:400;font-size:28px;line-height:1.1;letter-spacing:-.01em;display:flex;align-items:baseline;gap:10px}
+.work h3 .arr{font-family:var(--sans);font-size:15px;color:var(--faint);transition:transform .25s var(--ease),color .25s var(--ease)}
+.work a:hover .arr{transform:translate(3px,-3px);color:var(--accent)}
+.work a:hover h3 span:first-child{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.15em}
+.work .where{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);text-align:right;align-self:center}
+.work p{grid-column:1/-1;color:var(--soft);font-size:16px;max-width:600px}
+.work p strong{color:var(--ink);font-weight:600}
+.status{grid-column:1/-1;display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--soft)}
+.status::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.status.live{color:var(--live)}.status.launch{color:var(--launch)}.status.dev{color:var(--dev)}
+.sub-label{margin:40px 0 0;padding-bottom:12px}
+/* audit */
+.audit{margin-top:96px;padding:56px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--rule)}
+.audit-grid{display:grid;grid-template-columns:auto 1fr;gap:16px 48px;align-items:start}
+.price{font-family:var(--serif);font-size:clamp(64px,13vw,96px);line-height:.85;letter-spacing:-.03em}
+.price small{display:block;font-family:var(--sans);font-size:12.5px;letter-spacing:0;color:var(--faint);margin-top:14px;line-height:1.4;max-width:150px}
+.audit h2{font-family:var(--serif);font-weight:400;font-size:clamp(32px,5vw,40px);line-height:1.05;letter-spacing:-.015em;margin:10px 0 14px}
+.audit p{color:var(--soft)}
+.checks{list-style:none;margin-top:22px;columns:2;column-gap:28px;font-size:15px}
+.checks li{padding:7px 0;border-top:1px solid var(--rule);break-inside:avoid}
+.audit .cta{margin-top:32px}
+.fine{font-size:13px;color:var(--faint);margin-top:16px}
+/* timeline */
+.timeline{list-style:none;position:relative;margin-left:4px}
+.timeline::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:1px;background:var(--rule)}
+.timeline li{position:relative;padding:0 0 36px 32px}
+.timeline li:last-child{padding-bottom:0}
+.timeline li::before{content:"";position:absolute;left:-4px;top:9px;width:9px;height:9px;border-radius:50%;background:var(--bg);border:1px solid var(--faint)}
+.timeline li:first-child::before{background:var(--accent);border-color:var(--accent)}
+.timeline time{font-size:13px;font-weight:600;letter-spacing:.06em;color:var(--faint);font-variant-numeric:tabular-nums}
+.timeline h3{font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.15;letter-spacing:-.01em;margin-top:2px}
+.timeline h3 span{font-style:italic;color:var(--soft);margin-left:.15em}
+.timeline p{color:var(--soft);font-size:16px;margin-top:4px}
+/* expertise */
+.skills{border-top:1px solid var(--rule)}
+.skills div{display:grid;grid-template-columns:220px 1fr;gap:6px 28px;padding:20px 0;border-bottom:1px solid var(--rule)}
+.skills dt{font-weight:600;font-size:16px}
+.skills dd{color:var(--soft);font-size:16px}
+.creds{display:flex;align-items:baseline;gap:20px;margin-bottom:32px}
+.creds b{font-family:var(--serif);font-weight:400;font-size:72px;line-height:.9;letter-spacing:-.03em}
+.creds span{color:var(--soft);max-width:340px}
 /* principles */
-.principles{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);background:var(--surface);margin-bottom:72px}
-.principle{padding:32px}
-.principle+.principle{border-left:1px solid var(--line)}
-.principle .n{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--cobalt);margin-bottom:18px}
-.principle h3{font-family:'Space Grotesk',sans-serif;font-size:20px;letter-spacing:-.015em;margin-bottom:10px}
-.principle p{color:var(--muted);font-size:14.5px}
-/* footer */
-.action-footer{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
-.action-cell{padding:40px 28px 48px;text-decoration:none;border-left:1px solid var(--line);transition:background .18s var(--ease),color .18s}
-.action-cell:first-child{border-left:none;padding-left:0}
-.action-cell:hover{background:var(--ink);color:var(--canvas)}
-.action-cell .n{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;color:var(--cobalt);margin-bottom:16px}
-.action-cell h3{font-family:'Space Grotesk',sans-serif;font-size:26px;letter-spacing:-.02em;margin-bottom:8px}
-.action-cell p{color:var(--muted);font-size:14px}
-.action-cell:hover p{color:var(--on-dark-muted)}
-.colophon{border-top:1px solid var(--line);padding:24px 0 36px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--meta);letter-spacing:.04em}
-.colophon a{color:var(--meta)}
-/* reveal */
-.reveal{opacity:1}
-@media(max-width:960px){
-.rail-cta .ghost{display:none}
-.hero-note{padding-left:2px}
-.hero{grid-template-columns:1fr;border:none}
-.hero-left{padding:52px 0 44px}
-.spec{margin:0 -28px}
-.ledger-head{display:none}
-.ledger-row{grid-template-columns:36px 1fr 36px;grid-template-rows:auto auto auto;padding:22px 20px;row-gap:8px}
-.ledger-row .status{grid-column:2}
-.ledger-row .desc{grid-column:2}
-.ledger-row .arrow{grid-row:1;grid-column:3}
-.audit-in{grid-template-columns:1fr;gap:36px;padding:52px 0}
-.track{grid-template-columns:1fr}
-.track-col+.track-col{border-left:none;border-top:1px solid var(--line)}
-.principles{grid-template-columns:1fr}
-.principle+.principle{border-left:none;border-top:1px solid var(--line)}
-.action-footer{grid-template-columns:1fr}
-.action-cell{border-left:none;border-top:1px solid var(--line);padding:30px 0}
-.action-cell:first-child{border-top:none}
-.rail nav{display:none}
-.brand small{display:none}
-.exp{grid-template-columns:1fr;gap:4px}
-.audit ul{grid-template-columns:1fr}
+.principles{list-style:none;counter-reset:p;border-top:1px solid var(--rule)}
+.principles li{counter-increment:p;display:grid;grid-template-columns:48px 1fr;padding:22px 0;border-bottom:1px solid var(--rule)}
+.principles li::before{content:counter(p,decimal-leading-zero);font-family:var(--serif);font-style:italic;font-size:22px;color:var(--faint);line-height:1.2}
+.principles h3{font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.15}
+.principles p{color:var(--soft);font-size:16px;margin-top:4px}
+/* contact */
+.contact{padding:120px 0 96px;text-align:left}
+.contact h2{font-family:var(--serif);font-weight:400;font-size:clamp(44px,9vw,72px);line-height:1;letter-spacing:-.025em;margin:12px 0 20px}
+.contact h2 em{font-style:italic;color:var(--soft)}
+.contact p{color:var(--soft);max-width:520px}
+.mail{display:inline-block;font-family:var(--serif);font-size:clamp(30px,6.4vw,44px);line-height:1.2;margin-top:28px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.15em;text-decoration-color:var(--rule);word-break:break-word}
+.mail:hover{text-decoration-color:currentColor}
+.contact .cta{margin-top:28px;gap:10px 12px}
+footer{border-top:1px solid var(--rule);padding:28px 0 48px;font-size:13.5px;color:var(--faint);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px}
+footer nav{display:flex;gap:20px}
+footer a{color:var(--soft);text-decoration:none}
+footer a:hover{color:var(--ink)}
+/* reveal: only hidden when JS has run and motion is allowed */
+.js .reveal{opacity:0;transform:translateY(14px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.js .reveal.in{opacity:1;transform:none}
+@media(max-width:640px){
+body{font-size:16.5px}
+.nav ul{gap:16px;font-size:13.5px}
+.nav ul li.opt{display:none}
+.hero{padding:56px 0 56px}
+.hero-top{margin-bottom:32px}
+.facts div+div{padding-left:14px}
+.facts dd{font-size:12.5px}
+.sec{padding-top:80px}
+.work h3{font-size:25px}
+.work .where{display:none}
+.audit-grid{grid-template-columns:1fr}
+.checks{columns:1}
+.skills div{grid-template-columns:1fr}
+.creds b{font-size:60px}
+.creds{align-items:center}
+.contact{padding:96px 0 72px}
 }
-@media print{.rail,.hero-cta,.audit-cta{display:none}.spec,.audit{background:#fff;color:#000}.spec-row,.spec-head{border-color:#ccc}.hero{grid-template-columns:1fr}body{background:#fff}}
 @media(prefers-reduced-motion:reduce){
 html{scroll-behavior:auto}
-.reveal{opacity:1;transform:none;transition:none}
+.js .reveal{opacity:1;transform:none;transition:none}
 *{transition:none!important}
+}
+@media print{
+.nav,.cta,.skip{display:none}
+body{background:#fff;color:#000;font-size:12pt}
+.sec,.audit,.contact{padding-top:28px;margin-top:0}
+.js .reveal{opacity:1;transform:none}
 }
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="rail"><div class="wrap rail-in">
-<a class="brand" href="#top"><img src="/assets/shield.png" alt="">mehrshad.cv <small>LONDON · OMNILERTLAB</small></a>
-<nav aria-label="Sections">
-<a href="#builds"><b>01</b>BUILDS</a><a href="#audit"><b>02</b>AUDIT</a><a href="#track"><b>03</b>TRACK</a>
-</nav>
-<div class="rail-cta">
-<a class="btn ghost small" href="https://github.com/omnilertlab" target="_blank" rel="noopener">GitHub ↗</a>
-<a class="btn primary small" href="https://buy.polar.sh/polar_cl_FZmpMQDlAI0CYwTdhcsEPQ91gsFkHx5bg6xue3DHrgd" target="_blank" rel="noopener">£149 MCP Audit</a>
-</div>
+<header class="nav" id="top"><div class="wrap nav-in">
+<a class="mark" href="#main">Mehrshad H.</a>
+<nav aria-label="Sections"><ul>
+<li><a href="#work">Work</a></li>
+<li class="opt"><a href="#audit">Audit</a></li>
+<li><a href="#experience">Experience</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul></nav>
 </div></header>
 
 <main id="main">
 <div class="wrap">
-<div class="hero">
-<div class="hero-left">
-<p class="eyebrow"><span class="dot">●</span> MEHRSHAD HAMAVANDY · LONDON · OMNILERTLAB</p>
-<h1>Full-stack systems.<br><span class="thin">Cisco wireless</span><br>&amp; security.</h1>
-<p class="lede">Founder of <b>OmniLertLab</b>. I build developer tools and small products — MCP security, edge APIs, marketplace plugins — and publish them where people can actually use them.</p>
-<p class="lede">A decade across enterprise networks and the web. Former AvidaCo CEO, Envato developer.</p>
-<div class="hero-cta">
-<a class="btn primary" href="#audit">Book the £149 MCP audit</a>
-<a class="btn ghost" href="#builds">See the builds ↓</a>
-<button class="btn ghost" id="copy-email" type="button">Copy email</button>
-</div>
-<p class="hero-note" id="email-note" aria-live="polite">HI@OMNILERT.TECH · REPLIES FROM LONDON</p>
-</div>
 
-<aside class="spec" aria-label="Verified facts">
-<div class="spec-head">
-<picture><source srcset="/assets/photo.webp" type="image/webp"><img src="/assets/photo.jpg" alt="Mehrshad Hamavandy" width="72" height="72"></picture>
-<div><h2>Mehrshad<br>Hamavandy</h2><p>FOUNDER · OMNILERTLAB · SEP 2026—</p></div>
+<section class="hero" aria-labelledby="name">
+<div class="hero-top">
+<picture><source srcset="/assets/photo-112.webp" type="image/webp"><img src="/assets/photo-112.jpg" alt="Portrait of Mehrshad Hamavandy" width="56" height="56" fetchpriority="high"></picture>
+<p><b>Founder, OmniLertLab</b>London, United Kingdom</p>
 </div>
-<dl>
-<div class="spec-row"><dt>AUDIT</dt><dd><b>48h</b> MCP hardening<span>Fixed £149 · written report · <a href="#audit">scope &amp; intake ↓</a></span></dd></div>
-<div class="spec-row"><dt>CREDENTIALS</dt><dd><b>12</b> certifications<span>Cisco CCNA / CCNP-level wireless &amp; security</span></dd></div>
-<div class="spec-row"><dt>OPERATING</dt><dd><b>10</b>+ years<span>Web &amp; networks since 2015 · CEO, marketplace, teaching</span></dd></div>
-<div class="spec-row"><dt>STATUS</dt><dd>Shipping, honestly labelled<span>Live, launching and in-development — never blurred</span></dd></div>
+<h1 id="name">Mehrshad<br>Hamavandy</h1>
+<p class="lede">Full-stack developer and <strong>Cisco wireless &amp; security</strong> specialist. I build developer tools and small products — MCP security, edge APIs, marketplace plugins — and ship them where people can actually use them.</p>
+<div class="cta">
+<a class="btn" href="#audit">Book the £149 MCP audit</a>
+<a class="btn line" href="#work">See the work</a>
+</div>
+<p class="email-row"><a href="mailto:hi@omnilert.tech">hi@omnilert.tech</a><span aria-hidden="true">·</span><button class="text-link" id="copy-email" type="button">Copy</button><span id="email-note" class="sr" aria-live="polite"></span></p>
+</section>
+
+<dl class="facts reveal" aria-label="At a glance">
+<div><dt>10+</dt><dd>years across web &amp; networks, since 2015</dd></div>
+<div><dt>12</dt><dd>certifications, incl. Cisco CCNA/CCNP-level</dd></div>
+<div><dt>48h</dt><dd>fixed-price MCP hardening audit</dd></div>
 </dl>
-</aside>
-</div>
-</div>
 
-<section id="builds"><div class="wrap">
+<section class="sec" id="work" aria-labelledby="work-h">
 <div class="sec-head reveal">
-<h2><span class="idx">01 — BUILDS</span>Shipped, checkable,<br>honestly labelled.</h2>
+<p class="label">Selected work</p>
+<h2 id="work-h">Shipped, and <em>honestly labelled.</em></h2>
+<p>Every product here is live and checkable in one click — or it says it isn’t yet.</p>
+</div>
+
+<ul class="work reveal">
+<li><a href="https://www.npmjs.com/package/@omnilertlab/mcp-doctor" target="_blank" rel="noopener">
+<h3><span>mcp-doctor</span><span class="arr" aria-hidden="true">↗</span></h3><span class="where">npm · macOS · free</span>
+<span class="status live">Live · v0.5.1</span>
+<p>Local security scanner for MCP server configs. No upload, no token. Finds leaked keys, unpinned npx packages and over-broad filesystem access. <strong>1,155 npm downloads, 19–25 Dec 2026.</strong></p>
+</a></li>
+<li><a href="https://www.framer.com/marketplace/plugins/splitcraft/" target="_blank" rel="noopener">
+<h3><span>SplitCraft</span><span class="arr" aria-hidden="true">↗</span></h3><span class="where">Framer Marketplace</span>
+<span class="status live">Live</span>
+<p>Cookie-free A/B testing, conversion funnels and UTM personalisation, native to Framer. Free tier, one-time licences.</p>
+</a></li>
+<li><a href="https://api.omnilert.tech" target="_blank" rel="noopener">
+<h3><span>Edge API</span><span class="arr" aria-hidden="true">↗</span></h3><span class="where">Cloudflare Workers</span>
+<span class="status live">Live</span>
+<p>Developer APIs on the edge: sanctions &amp; compliance screening, VAT/IBAN validation, domain trust, webpage-to-Markdown.</p>
+</a></li>
+<li><a href="https://github.com/omnilertlab" target="_blank" rel="noopener">
+<h3><span>MCP Trust Ledger</span><span class="arr" aria-hidden="true">↗</span></h3><span class="where">GitHub · npm</span>
+<span class="status live">Live</span>
+<p>Public trust directory for MCP servers with conformance and schema-drift badges; mcp-lock pins tool definitions so silent changes get caught.</p>
+</a></li>
+</ul>
+
+<p class="label sub-label reveal">In progress — not shipped yet</p>
+<ul class="work reveal">
+<li><a href="https://whop.com/omnilert-lab/winproof-studio-verified-wins-wall-win-reel" target="_blank" rel="noopener">
+<h3><span>WinProof Studio</span><span class="arr" aria-hidden="true">↗</span></h3><span class="where">Whop</span>
+<span class="status launch">Launching</span>
+<p>A verified wins wall and 15-second win reels for Whop community owners, so buyers check results instead of trusting screenshots.</p>
+</a></li>
+<li><a href="https://camber.omnilert.tech" target="_blank" rel="noopener">
+<h3><span>Camber</span><span class="arr" aria-hidden="true">↗</span></h3><span class="where">EU compliance</span>
+<span class="status dev">In development</span>
+<p>Continuous technical-baseline monitoring for the EAA, CRA and EU AI Act: accessibility scans, exploited-vulnerability watch, AI-disclosure detection.</p>
+</a></li>
+</ul>
+</section>
+
+<section class="audit reveal" id="audit" aria-labelledby="audit-h">
+<div class="audit-grid">
+<p class="price">£149<small>Fixed price. Billed as $189 USD at checkout.</small></p>
 <div>
-<p>Every product is live, documented and verifiable — or it says launching / in development. No vapourware.</p>
-</div>
-</div>
-
-<div class="ledger reveal">
-<div class="ledger-head"><span>IDX</span><span>PRODUCT</span><span>STATUS</span><span>WHAT IT DOES</span><span></span></div>
-
-<a class="ledger-row" data-state="live" href="https://www.npmjs.com/package/@omnilertlab/mcp-doctor" target="_blank" rel="noopener">
-<span class="n">01</span>
-<h3>mcp-doctor<small>NPM · MACOS APP · FREE</small></h3>
-<span class="status live"><i></i>LIVE · v0.5.1</span>
-<p class="desc">Local security scanner for MCP server configs — <b>896 npm downloads in the week to 24 Dec 2026</b>. No upload, no token. Finds leaked keys, unpinned npx packages, over-broad filesystem access.</p>
-<span class="arrow">↗</span></a>
-
-<a class="ledger-row" data-state="live" href="https://www.framer.com/marketplace/plugins/splitcraft/" target="_blank" rel="noopener">
-<span class="n">02</span>
-<h3>SplitCraft<small>FRAMER MARKETPLACE</small></h3>
-<span class="status live"><i></i>LIVE</span>
-<p class="desc">Cookie-free A/B testing, conversion funnels and UTM personalisation native to Framer. Free tier, one-time licences.</p>
-<span class="arrow">↗</span></a>
-
-<a class="ledger-row" data-state="live" href="https://api.omnilert.tech" target="_blank" rel="noopener">
-<span class="n">03</span>
-<h3>Edge API<small>CLOUDFLARE WORKERS</small></h3>
-<span class="status live"><i></i>LIVE</span>
-<p class="desc">Fast developer APIs on the edge: sanctions &amp; compliance screening, VAT/IBAN validation, domain trust, webpage-to-Markdown.</p>
-<span class="arrow">↗</span></a>
-
-<a class="ledger-row" data-state="live" href="https://github.com/omnilertlab" target="_blank" rel="noopener">
-<span class="n">04</span>
-<h3>MCP Trust Ledger<small>GITHUB · NPM</small></h3>
-<span class="status live"><i></i>LIVE</span>
-<p class="desc">Public trust directory for MCP servers — conformance and schema-drift badges; mcp-lock pins tool definitions so silent changes get caught.</p>
-<span class="arrow">↗</span></a>
-
-<div class="ledger-head" style="background:#FAFBFC"><span></span><span>IN PROGRESS — NOT SHIPPED YET</span><span></span><span></span><span></span></div>
-<a class="ledger-row" data-state="soon" href="https://whop.com/omnilert-lab/winproof-studio-verified-wins-wall-win-reel" target="_blank" rel="noopener">
-<span class="n">05</span>
-<h3>WinProof Studio<small>WHOP</small></h3>
-<span class="status launch"><i></i>LAUNCHING</span>
-<p class="desc">Verified wins wall and 15-second win reels for Whop community owners — buyers check results instead of trusting screenshots.</p>
-<span class="arrow">↗</span></a>
-
-<a class="ledger-row" data-state="soon" href="https://camber.omnilert.tech" target="_blank" rel="noopener">
-<span class="n">06</span>
-<h3>Camber<small>EU COMPLIANCE MONITORING</small></h3>
-<span class="status dev"><i></i>IN DEVELOPMENT</span>
-<p class="desc">Continuous technical-baseline monitoring for the EAA, CRA and EU AI Act: accessibility scans, exploited-vulnerability watch, AI-disclosure detection.</p>
-<span class="arrow">↗</span></a>
-</div>
-</div></section>
-
-<section class="audit" id="audit"><div class="wrap audit-in reveal">
-<div class="price">£149<small>FIXED £149 · BILLED $189 USD AT CHECKOUT</small></div>
-<div>
-<h2>MCP Hardening Audit</h2>
-<p>Your MCP server configs, reviewed by the builder of mcp-doctor. Scope: MCP config &amp; tool security — not a general pentest. The 48-hour clock starts when your intake lands at hi@omnilert.tech after checkout.</p>
-<ul>
+<p class="label">Service</p>
+<h2 id="audit-h">MCP Hardening Audit</h2>
+<p>Your MCP server configs, reviewed by the builder of mcp-doctor. Scope is MCP config and tool security, not a general pentest. The 48-hour clock starts when your intake reaches hi@omnilert.tech after checkout.</p>
+<ul class="checks">
 <li>Leaked keys &amp; secret exposure</li>
 <li>Dangerous permissions</li>
 <li>Tool-poisoning signals</li>
 <li>Schema drift &amp; pinning</li>
 <li>Prioritised fix list</li>
 <li>Written report you keep</li>
-<li>Sample finding format: issue → risk → exact fix</li>
 </ul>
+<p class="fine">Each finding: issue → risk → exact fix.</p>
+<div class="cta">
+<a class="btn" href="https://buy.polar.sh/polar_cl_FZmpMQDlAI0CYwTdhcsEPQ91gsFkHx5bg6xue3DHrgd" target="_blank" rel="noopener">Book the audit ↗</a>
+<a class="text-link" href="mailto:hi@omnilert.tech?subject=MCP%20Hardening%20Audit">Ask first by email</a>
 </div>
-<div class="audit-cta">
-<a class="btn primary" href="https://buy.polar.sh/polar_cl_FZmpMQDlAI0CYwTdhcsEPQ91gsFkHx5bg6xue3DHrgd" target="_blank" rel="noopener">Book the audit ↗</a>
-<a class="btn on-dark" href="mailto:hi@omnilert.tech?subject=MCP%20Hardening%20Audit">Ask first by email</a>
-<p class="note">CHECKOUT VIA POLAR · OMNILERTLAB<br>INTAKE: HI@OMNILERT.TECH</p>
+<p class="fine">Checkout via Polar · OmniLertLab</p>
 </div>
-</div></section>
+</div>
+</section>
 
-<section id="track"><div class="wrap">
+<section class="sec" id="experience" aria-labelledby="exp-h">
 <div class="sec-head reveal">
-<h2><span class="idx">03 — TRACK</span>Networks first.<br>Then the web.</h2>
-<p>Enterprise wireless and security is the foundation; full-stack product building is what it became.</p>
+<p class="label">Experience</p>
+<h2 id="exp-h">Networks first. <em>Then the web.</em></h2>
+<p>Enterprise wireless and security is the foundation; building full-stack products is what it became.</p>
 </div>
+<ol class="timeline reveal">
+<li><time>Sep 2026 — Now</time><h3>Founder <span>· OmniLertLab</span></h3><p>Developer tools, MCP security, APIs and marketplace products, built and run from London.</p></li>
+<li><time>2020 — 2026</time><h3>Chief Executive Officer <span>· AvidaCo</span></h3><p>Led the company for over six years across web development and technology services.</p></li>
+<li><time>2019 — 2025</time><h3>Web Developer <span>· Envato</span></h3><p>Themes, templates and web products for a global marketplace audience.</p></li>
+<li><time>2018 — 2019</time><h3>IT Support <span>· Snappfood</span></h3><p>IT support in a fast-moving food-delivery operation.</p></li>
+<li><time>2015 — 2018</time><h3>Instructor <span>· FaraDars</span></h3><p>Taught practical technical skills on Iran’s largest online learning platform.</p></li>
+</ol>
+</section>
 
-<div class="track reveal">
-<div class="track-col">
-<h3>OPERATING RECORD</h3>
-<div class="exp"><span class="when">SEP 2026—NOW</span><div><h4>Founder, OmniLertLab</h4><p>Developer tools, MCP security, APIs and marketplace products, built and operated from London.</p></div></div>
-<div class="exp"><span class="when">2020—2026</span><div><h4>Chief Executive Officer, AvidaCo</h4><p>Led the company for over six years across web development and technology services.</p></div></div>
-<div class="exp"><span class="when">2019—2025</span><div><h4>Web Developer, Envato</h4><p>Themes, templates and web products for a global marketplace audience.</p></div></div>
-<div class="exp"><span class="when">2018—2019</span><div><h4>IT Support, Snappfood</h4><p>IT support in a fast-moving food-delivery operation.</p></div></div>
-<div class="exp"><span class="when">2015—2018</span><div><h4>Instructor, FaraDars</h4><p>Teaching practical technical skills on Iran's largest online learning platform.</p></div></div>
+<section class="sec" id="expertise" aria-labelledby="skills-h">
+<div class="sec-head reveal">
+<p class="label">Expertise</p>
+<h2 id="skills-h">Credentials &amp; <em>domains.</em></h2>
 </div>
-<div class="track-col">
-<h3>CREDENTIALS &amp; DOMAINS</h3>
-<div class="big-num">12<span>.</span></div>
-<p class="cert-note">Certifications including CCNA / CCNP-level Cisco wireless &amp; security.</p>
-<div class="domain"><h4>Full-stack development</h4><p>Front-ends, APIs, workers, storefronts, checkouts. JavaScript / TypeScript throughout.</p></div>
-<div class="domain"><h4>Cisco wireless &amp; security</h4><p>Enterprise wireless design and security, backed by a decade in networks.</p></div>
-<div class="domain"><h4>Cloudflare &amp; edge</h4><p>Workers and D1 running production APIs at near-zero cost.</p></div>
-<div class="domain"><h4>MCP &amp; agent tooling</h4><p>Remote MCP servers, config security scanning, trust badges, schema pinning.</p></div>
-</div>
-</div>
+<div class="creds reveal"><b>12</b><span>certifications, including CCNA / CCNP-level Cisco wireless &amp; security.</span></div>
+<dl class="skills reveal">
+<div><dt>Full-stack development</dt><dd>Front-ends, APIs, workers, storefronts and checkouts. JavaScript / TypeScript throughout.</dd></div>
+<div><dt>Cisco wireless &amp; security</dt><dd>Enterprise wireless design and security, backed by a decade in networks.</dd></div>
+<div><dt>Cloudflare &amp; edge</dt><dd>Workers and D1 running production APIs at near-zero cost.</dd></div>
+<div><dt>MCP &amp; agent tooling</dt><dd>Remote MCP servers, config security scanning, trust badges, schema pinning.</dd></div>
+</dl>
+</section>
 
-<div class="principles reveal">
-<div class="principle"><p class="n">P.01</p><h3>No vapourware</h3><p>If it isn't shipped, it says so. Every status on this page can be checked in one click.</p></div>
-<div class="principle"><p class="n">P.02</p><h3>Local-first security</h3><p>mcp-doctor runs on your machine. No upload, no token, no trust-me.</p></div>
-<div class="principle"><p class="n">P.03</p><h3>Fixed price, written report</h3><p>The audit ends with a prioritised fix list you keep — not a slide deck, not a retainer pitch.</p></div>
+<section class="sec" id="principles" aria-labelledby="pr-h">
+<div class="sec-head reveal">
+<p class="label">Principles</p>
+<h2 id="pr-h">How I <em>work.</em></h2>
 </div>
-</div></section>
+<ol class="principles reveal">
+<li><div><h3>No vapourware</h3><p>If it isn’t shipped, it says so. Every status on this page can be checked in one click.</p></div></li>
+<li><div><h3>Local-first security</h3><p>mcp-doctor runs on your machine. No upload, no token, no trust-me.</p></div></li>
+<li><div><h3>Fixed price, written report</h3><p>The audit ends with a prioritised fix list you keep — not a slide deck or a retainer pitch.</p></div></li>
+</ol>
+</section>
 
-<div class="wrap">
-<div class="action-footer">
-<a class="action-cell" href="https://buy.polar.sh/polar_cl_FZmpMQDlAI0CYwTdhcsEPQ91gsFkHx5bg6xue3DHrgd" target="_blank" rel="noopener">
-<p class="n">01 / AUDIT</p><h3>£149, 48 hours ↗</h3><p>MCP Hardening Audit, fixed price.</p></a>
-<a class="action-cell" href="mailto:hi@omnilert.tech">
-<p class="n">02 / EMAIL</p><h3>hi@omnilert.tech</h3><p>Collaborations, freelance builds, partnerships.</p></a>
-<a class="action-cell" href="https://github.com/omnilertlab" target="_blank" rel="noopener">
-<p class="n">03 / GITHUB</p><h3>omnilertlab ↗</h3><p>Code, releases and the public record.</p></a>
+<section class="contact" id="contact" aria-labelledby="contact-h">
+<div class="reveal">
+<p class="label">Contact</p>
+<h2 id="contact-h">Let’s <em>talk.</em></h2>
+<p>Collaborations, freelance builds and partnerships. Replies from London.</p>
+<a class="mail" href="mailto:hi@omnilert.tech">hi@omnilert.tech</a>
+<div class="cta">
+<a class="btn" href="https://buy.polar.sh/polar_cl_FZmpMQDlAI0CYwTdhcsEPQ91gsFkHx5bg6xue3DHrgd" target="_blank" rel="noopener">£149 MCP audit ↗</a>
+<a class="btn line" href="https://github.com/omnilertlab" target="_blank" rel="noopener">GitHub ↗</a>
+<a class="btn line" href="https://www.linkedin.com/in/mehrshud/" target="_blank" rel="noopener">LinkedIn ↗</a>
 </div>
-<footer class="colophon">
-<span>© 2026 MEHRSHAD HAMAVANDY · OMNILERTLAB · LONDON</span>
-<span><a href="https://www.linkedin.com/in/mehrshud/" target="_blank" rel="noopener">LINKEDIN</a> · <a href="https://omnilert.tech">OMNILERT.TECH</a> · UPDATED DEC 2026</span>
+</div>
+</section>
+
+<footer>
+<span>© 2026 Mehrshad Hamavandy · OmniLertLab · London · Updated Dec 2026</span>
+<nav aria-label="Elsewhere"><a href="https://omnilert.tech">omnilert.tech</a><a href="https://github.com/omnilertlab" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/mehrshud/" target="_blank" rel="noopener">LinkedIn</a></nav>
 </footer>
+
 </div>
 </main>
 
 <script>
-// Copy email
-var copyBtn=document.getElementById('copy-email'),note=document.getElementById('email-note');
-copyBtn.addEventListener('click',function(){
-  var done=function(){copyBtn.textContent='Copied ✓';note.textContent='HI@OMNILERT.TECH COPIED TO CLIPBOARD';
-    setTimeout(function(){copyBtn.textContent='Copy email';note.textContent='HI@OMNILERT.TECH · REPLIES FROM LONDON'},2200)};
+(function(){
+var d=document,root=d.documentElement,nav=d.querySelector('.nav');
+// sticky nav hairline once scrolled
+var onScroll=function(){nav.classList.toggle('scrolled',window.scrollY>8)};
+window.addEventListener('scroll',onScroll,{passive:true});requestAnimationFrame(onScroll);
+// fade-in on scroll (skipped when reduced motion is requested)
+if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+  root.classList.add('js');
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.06});
+  d.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+}
+// copy email
+var btn=d.getElementById('copy-email'),note=d.getElementById('email-note');
+btn.addEventListener('click',function(){
+  var done=function(){btn.textContent='Copied';note.textContent='Email address copied to clipboard';
+    setTimeout(function(){btn.textContent='Copy';note.textContent=''},2200)};
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText('hi@omnilert.tech').then(done).catch(function(){location.href='mailto:hi@omnilert.tech'})}
   else{location.href='mailto:hi@omnilert.tech'}
 });
+})();
 </script>
 </body>
 </html>
